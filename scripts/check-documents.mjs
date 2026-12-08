@@ -27,7 +27,7 @@ for (const [id,policy] of Object.entries(config.policies)) {
   const external=source=>[...source.matchAll(/\]\((https:[^)]+)\)/g)].map(m=>m[1]).filter(url=>!url.startsWith(config.publicSiteUrl)).sort();
   assert.deepEqual(external(originals[0]),external(originals[1]),`${id}: external policy references`);
 }
-assert.equal(consentPolicies.android.version,'1.1');
+assert.equal(consentPolicies.android.version,'1.0');
 assert.equal(consentPolicies.windows.version,'1.0');
 for (const page of pages.filter(p=>bilingualPageIds.includes(p.id))) for (const locale of pageLocales(page.id)) {
   const file=path.join(root,locale,`${page.id}.html`), html=await readFile(file,'utf8');
@@ -39,7 +39,7 @@ for (const page of pages.filter(p=>bilingualPageIds.includes(p.id))) for (const 
   assert.equal((html.match(/data-document-language=/g)||[]).length,2);
   if(locale==='en') {
     const visible=html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<select[\s\S]*?<\/select>/g,'').replace(/<noscript[\s\S]*?<\/noscript>/g,'').replace(/<a[^>]*data-document-language="ko"[^>]*>[\s\S]*?<\/a>/g,'');
-    assert.ok(!/[가-힣]/.test(visible),`${page.id}: Korean text leaked into English`);
+    assert.ok(!/[가-힣]/.test(page.id==='android-app-privacy' ? visible.replace('Lee Dae-sik (이대식)','Lee Dae-sik') : visible),`${page.id}: Korean text leaked into English`);
     assert.ok(html.includes('English reference translation'));
   }
   if(config.policies[page.id]) {

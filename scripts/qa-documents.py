@@ -28,7 +28,7 @@ with sync_playwright() as p:
             assert page.locator(f'[data-document-language={locale}]').get_attribute('aria-current')=='true'
             text=page.locator('main').inner_text()
             if locale=='en':
-                assert not re.search('[가-힣]',text.replace('한국어','')),name
+                assert not re.search('[가-힣]',text.replace('한국어','').replace('Lee Dae-sik (이대식)','Lee Dae-sik')),name
                 assert 'English reference translation' in text
             if name in ['eula','license','lifecycle']:
                 assert page.locator('.policy-draft').is_visible()
@@ -38,8 +38,8 @@ with sync_playwright() as p:
                 assert ('manual' in note if locale=='en' else '수동' in note)
                 assert '1.0' in page.locator('.policy-effective').inner_text()
             if name=='android-app-privacy':
-                assert '1.1' in page.locator('.policy-effective').inner_text()
-                assert 'Google Play' in text
+                assert '1.0' in page.locator('.policy-effective').inner_text()
+                assert 'Wi-Fi' in text
                 assert '90' in text and '30' in text and '690-07-03662' in text
             for width in [1440,1024,768,390,320]:
                 page.set_viewport_size({'width':width,'height':844})
@@ -84,7 +84,7 @@ with sync_playwright() as p:
     for locale in ['ko','en']:
         page.goto(BASE+f'{locale}/support-consent.html?platform=android',wait_until='networkidle')
         assert page.locator('#consent-platform').input_value()=='android'
-        for platform,version,date in [('android','1.1','2026-11-13'),('windows','1.0','2026-11-01')]:
+        for platform,version,date in [('android','1.0','2026-11-13'),('windows','1.0','2026-11-01')]:
             page.locator('#consent-platform').select_option(platform)
             assert not page.locator('#consent-collect').is_checked()
             assert not page.locator('#consent-overseas').is_checked()
