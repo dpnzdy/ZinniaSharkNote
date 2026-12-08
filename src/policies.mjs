@@ -61,11 +61,25 @@ function platformLinks(id) {
   if(!['app-privacy','android-app-privacy'].includes(id))return '';
   return `<nav class="policy-platforms" aria-label="플랫폼별 개인정보처리방침"><a href="app-privacy.html"${id==='app-privacy'?' aria-current="true"':''}>Windows 방침</a> · <a href="android-app-privacy.html"${id==='android-app-privacy'?' aria-current="true"':''}>Android 방침</a> · <a href="privacy.html">웹사이트 안내</a></nav>`;
 }
+function windowsVersionNote(locale) {
+  if (locale === 'en') {
+    return `<aside class="policy-version-note" role="note"><strong>Windows version scope</strong>
+<p>This notice describes document handling from Windows Free 1.1.7. The session resumption described in the original 1.0 policy applies to earlier releases. Windows Free 1.1.7 supports manual saving and optional autosave of the active document. Autosave is off by default.</p>
+<p>When you share a folder from the Android app and approve the PC, the apps send the selected document data between your phone and PC over the local network. A trusted PC registration stores connection details and a Windows user key on the PC. Use <strong>Forget saved Wi-Fi connection</strong> on Windows or remove the registered PC on your phone to remove the corresponding registration.</p>
+<p>After Windows verifies a save to the phone, it keeps the latest ADQ copy of that document on the PC. A protected document stays protected in the copy. Open the backup folder from the app's File menu to manage or delete those copies.</p>
+<p>See the <a href="guide.html#save">saving guide</a> for document storage steps.</p></aside>`;
+  }
+  return `<aside class="policy-version-note" role="note"><strong>Windows 버전 적용 안내</strong>
+<p>이 안내는 Windows Free 1.1.7부터의 문서 처리에 적용합니다. 아래 1.0 방침의 작업 이어하기는 구버전 기능입니다. Windows Free 1.1.7은 수동 저장과 활성 문서의 선택적 자동 저장을 지원합니다. 자동 저장은 기본적으로 꺼져 있습니다.</p>
+<p>Android 앱에서 폴더를 공유하고 PC를 승인하면 선택한 문서 데이터가 로컬 네트워크를 통해 휴대폰과 PC 사이에서 전송됩니다. 신뢰하는 PC로 등록하면 PC에 연결 정보와 Windows 사용자 키가 저장됩니다. Windows의 <strong>저장된 Wi-Fi 연결 잊기</strong> 또는 휴대폰의 PC 등록 해제로 각 기기의 등록을 삭제할 수 있습니다.</p>
+<p>Windows에서 휴대폰으로 저장하고 원본 저장을 확인하면 해당 문서의 최신 ADQ 사본을 PC에 보관합니다. 보호 문서는 사본에서도 보호 상태를 유지합니다. 파일 메뉴에서 스마트폰 문서 백업 폴더를 열어 사본을 관리하거나 삭제할 수 있습니다.</p>
+<p>문서 저장 절차는 <a href="guide.html#save">사용 가이드</a>를 참고하세요.</p></aside>`;
+}
 export const policyPages=documents.map(([id,title,file,description])=>({
   id,title,description,policy:true,policyStatus:policyStatus(id),
   socialImage:id==='android-app-privacy'?'assets/app-icon.webp?v=20261108':undefined,
   socialImageAlt:id==='android-app-privacy'?'ZinniaShark Note 앱 아이콘':undefined,
-  render:(locale='ko')=>`${pageIntro('PRODUCT POLICIES',title,description)}<article class="container legal-content policy-content">${platformLinks(id)}${id==='app-privacy'?'<aside class="policy-version-note" role="note"><strong>Windows 버전 적용 안내</strong><p>아래 1.0 방침의 작업 이어하기 설명은 구버전 기능에 해당합니다. 현재 Windows 앱은 수동 파일 저장을 사용하며 작업 이어하기와 주기적 복구 사본 기록을 제공하지 않습니다. 구버전 자료는 이전 버전 문서 내보내기로 별도 저장할 수 있습니다. 원문 방침의 시행일은 유지하며 현재 저장 방법은 <a href="guide.html#save">사용 가이드</a>를 확인하세요.</p></aside>':''}${policyStatus(id)==='draft'?draftNotice():`<p class="policy-effective">시행일: ${effectiveLabel(id)} · 문서 버전 ${config.policies[id].version}</p>`}${markdown(readFileSync(new URL(`../content/policies/${locale==='en'?'en/':''}${file}`,import.meta.url),'utf8'))}<a href="policies.html">정책·라이선스 목록으로</a></article>`,
+  render:(locale='ko')=>`${pageIntro('PRODUCT POLICIES',title,description)}<article class="container legal-content policy-content">${platformLinks(id)}${id==='app-privacy'?windowsVersionNote(locale):''}${policyStatus(id)==='draft'?draftNotice():`<p class="policy-effective">시행일: ${effectiveLabel(id)} · 문서 버전 ${config.policies[id].version}</p>`}${markdown(readFileSync(new URL(`../content/policies/${locale==='en'?'en/':''}${file}`,import.meta.url),'utf8'))}<a href="policies.html">정책·라이선스 목록으로</a></article>`,
 }));
 export const policyIndex={
   id:'policies',policy:true,policyStatus:'draft',title:'정책·라이선스',
