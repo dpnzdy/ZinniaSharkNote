@@ -1,14 +1,14 @@
 # ZinniaShark Note for Android Privacy Policy
 
-Document version: 1.0
+Document version: 1.2
 
-Effective date: November 13, 2026
+Effective date: December 9, 2026
 
 Official policy page (Korean): [ZinniaShark Note for Android Privacy Policy](https://dpnzdy.github.io/ZinniaSharkNote/android-app-privacy.html)
 
 ## 1. Scope and controller
 
-This policy covers local document processing in ZinniaShark Note for Android and product support inquiries. The app offers no account registration, advertising or in-app purchases. Public distribution on Google Play is in preparation. Publication of this policy does not indicate that the app has launched or passed review.
+This policy covers local document processing in ZinniaShark Note for Android, Google Play Pro purchases, and product support. Free editing requires no payment or app account. The app contains no ads. The purchase section below applies to versions that offer Google Play billing.
 
 The [Windows app privacy policy](https://dpnzdy.github.io/ZinniaSharkNote/app-privacy.html) applies to the Windows app. Website visits are covered by the [website privacy notice](https://dpnzdy.github.io/ZinniaSharkNote/privacy.html).
 
@@ -65,6 +65,14 @@ The app is configured to disallow Android automatic backup and device-to-device 
 If you choose cloud storage through the system file picker, that provider’s account, network, synchronization and privacy terms apply. A successful read-back does not confirm synchronization to a server or another device. Google Play, Android, WebView, external links and email apps may communicate and process information under their own terms. Local editing does not guarantee that all external components operate offline.
 
 You can read this policy offline under About in settings. Email support opens a compose window. It does not automatically attach or send documents or diagnostics. The following sections explain how we handle inquiries and optional materials you send.
+
+### 2.5 Google Play Pro purchases and restoration
+
+Google Play processes payments for the Pro lifetime purchase and monthly and annual subscriptions. To verify and restore purchases, the app sends the purchase type and purchase token obtained from Google Play to ZINNIASHARK’s verification service over HTTPS. This may happen when you open the app, make a purchase, or restore purchases. Google Play handles card details and payment methods directly. The app does not send card numbers, Google Account passwords, document contents, or files for purchase verification.
+
+The verification service uses the Google Play Developer API to confirm the product, plan, purchase or subscription status, and expiry, and to acknowledge purchases. It also uses Google Play notifications about changes such as renewals, expirations, and refunds to update access. ZINNIASHARK operates the verification service and purchase records in Google Cloud’s Seoul region. The records may contain a hash of the purchase token, the verification time, the entitlement status, and the eligible product, plan, and expiry. The purchase records do not store the original token.
+
+We use this information to fulfill the purchase contract, including verifying purchases, restoring and managing access, and responding to related inquiries. The records currently have no fixed automatic deletion deadline. We handle retention based on what is needed to restore purchases, verify access, or meet legal retention requirements. To request access or deletion, contact us using the email in section 7. A request to delete our purchase records is separate from canceling a subscription or requesting a refund through Google Play. You can manage subscriptions in Google Play. Google Play processes payments under the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ## 3. General support inquiries and optional diagnostic materials
 
@@ -131,4 +139,4 @@ For privacy infringement counseling and dispute resolution, see the [Korean Priv
 
 ## 8. Changes and previous policies
 
-We announce changes and effective dates on the official policy page and retain previous published versions for reference. Where separate consent is required, notice alone does not replace it. This Android policy applies from November 13, 2026. The effective date and history of the Windows policy are unchanged.
+We announce changes and effective dates on the official policy page and retain previous published versions for reference. Where separate consent is required, notice alone does not replace it. This Android policy applies from December 9, 2026.

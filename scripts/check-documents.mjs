@@ -27,7 +27,7 @@ for (const [id,policy] of Object.entries(config.policies)) {
   const external=source=>[...source.matchAll(/\]\((https:[^)]+)\)/g)].map(m=>m[1]).filter(url=>!url.startsWith(config.publicSiteUrl)).sort();
   assert.deepEqual(external(originals[0]),external(originals[1]),`${id}: external policy references`);
 }
-assert.equal(consentPolicies.android.version,'1.0');
+assert.equal(consentPolicies.android.version,'1.2');
 assert.equal(consentPolicies.windows.version,'1.0');
 for (const page of pages.filter(p=>bilingualPageIds.includes(p.id))) for (const locale of pageLocales(page.id)) {
   const file=path.join(root,locale,`${page.id}.html`), html=await readFile(file,'utf8');

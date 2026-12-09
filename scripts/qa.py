@@ -167,7 +167,7 @@ with sync_playwright() as p:
     page.goto(BASE+'android-app-privacy.html',wait_until='networkidle')
     assert page.locator('.policy-draft').count()==0
     assert page.locator('meta[name=robots]').count()==0
-    assert '2026년 11월 13일' in page.locator('main').inner_text()
+    assert '2026년 12월 9일' in page.locator('main').inner_text()
     assert '카메라·마이크' in page.locator('main').inner_text()
     assert page.locator('link[rel=canonical]').get_attribute('href').endswith('/android-app-privacy.html')
     page.goto(BASE+'support-consent.html?platform=android',wait_until='networkidle')
@@ -177,7 +177,7 @@ with sync_playwright() as p:
     page.locator('#consent-collect').check()
     page.locator('#consent-overseas').check()
     body=parse_qs(urlparse(compose.get_attribute('href')).query)['body'][0]
-    assert 'Android 1.0 / 시행일 2026-11-13' in body
+    assert 'Android 1.2 / 시행일 2026-12-09' in body
     assert '/android-app-privacy.html' in body
     page.locator('#consent-platform').select_option('windows')
     assert compose.is_hidden()

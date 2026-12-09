@@ -28,7 +28,7 @@ export const config = {
   },
   policies: {
     'app-privacy': { status: 'final', version: '1.0', effectiveDate: '2026-11-01', file: 'APP-PRIVACY-1.0.md' },
-    'android-app-privacy': { status: 'final', version: '1.0', effectiveDate: '2026-11-13', file: 'APP-PRIVACY-ANDROID-1.0.md' },
+    'android-app-privacy': { status: 'final', version: '1.2', effectiveDate: '2026-12-09', file: 'APP-PRIVACY-ANDROID-1.0.md' },
     eula: { status: 'draft', version: '0.1', file: 'EULA.md' },
     license: { status: 'draft', version: '0.2', file: 'DISTRIBUTION-AND-LICENSE-POLICY.md' },
     lifecycle: { status: 'draft', version: '0.1', file: 'SUPPORT-LIFECYCLE-AND-UPDATES.md' },

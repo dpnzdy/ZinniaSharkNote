@@ -84,7 +84,7 @@ with sync_playwright() as p:
     for locale in ['ko','en']:
         page.goto(BASE+f'{locale}/support-consent.html?platform=android',wait_until='networkidle')
         assert page.locator('#consent-platform').input_value()=='android'
-        for platform,version,date in [('android','1.0','2026-11-13'),('windows','1.0','2026-11-01')]:
+        for platform,version,date in [('android','1.2','2026-12-09'),('windows','1.0','2026-11-01')]:
             page.locator('#consent-platform').select_option(platform)
             assert not page.locator('#consent-collect').is_checked()
             assert not page.locator('#consent-overseas').is_checked()
