@@ -28,8 +28,13 @@ export function releaseInfo(settings = config) {
   const firstDateLabel=`${firstDate.slice(0,4)}년 ${Number(firstDate.slice(5,7))}월 ${Number(firstDate.slice(8,10))}일`;
   const dateLabel = validDate ? `${date.slice(0,4)}년 ${Number(date.slice(5,7))}월 ${Number(date.slice(8,10))}일` : null;
   return {
-    description: '글을 쓰고 표와 사진, 오디오와 비디오를 함께 정리하세요. 완성한 기록은 내 PC에 .adq 파일로 저장됩니다.',
+    description: 'Windows와 Android에서 글, 표, 사진, 오디오와 비디오를 하나의 .adq 파일에 담으세요.',
     released,
+    android: settings.android,
+    androidRequirements: 'Android 8.0 이상',
+    androidDescription: 'Android에서 글, 표, 사진, 오디오와 비디오를 편집하고 .adq 파일로 저장하세요.',
+    windowsVersions: `Windows Free ${editions.freeVersion} · Pro ${editions.proVersion}`,
+    windowsAutosave: '설정 → 일반 설정 → 문서 자동 저장에서 활성 문서 자동 저장을 켤 수 있습니다. 기본값은 꺼짐이며, 새 문서는 첫 저장에서 위치와 이름을 지정하세요.',
     storeUrl: released ? storeUrl : null,
     proStoreUrl: released ? proStoreUrl : null,
     editions,
@@ -43,7 +48,7 @@ export function releaseInfo(settings = config) {
     firstReleaseDateLabel: firstDateLabel,
     dateLabel: released ? dateLabel : null,
     systemRequirements: released ? 'Windows 10 22H2(빌드 19045) 이상 · Windows 11 / x64 PC' : 'Windows 10 22H2 x64 · Windows 11 x64 개발·검증 대상',
-    systemAnswer: released ? '현재 Store 패키지는 Windows x64 PC용입니다. Store에 등록된 최소 OS는 Windows 10 빌드 19045.0 이상이며 Windows 11에서도 사용할 수 있습니다. 편집 화면에는 WebView2 Evergreen Runtime이 필요합니다. 현재 공개 다운로드는 Windows x64용입니다. Android는 Google Play 공개를 준비하고 있습니다.' : 'Windows 10 22H2 x64와 Windows 11 x64를 대상으로 개발·호환성 검증을 진행하고 있습니다. Microsoft Store 출시 버전의 최종 시스템 요구 사항은 공개 시 다운로드 페이지에 안내합니다. macOS·모바일·웹 편집기는 현재 제공하지 않습니다.',
+    systemAnswer: released ? '현재 Store 패키지는 Windows x64 PC용입니다. Store에 등록된 최소 OS는 Windows 10 빌드 19045.0 이상이며 Windows 11에서도 사용할 수 있습니다. 편집 화면에는 WebView2 Evergreen Runtime이 필요합니다.' : 'Windows 10 22H2 x64와 Windows 11 x64를 대상으로 개발·호환성 검증을 진행하고 있습니다. Microsoft Store 출시 버전의 최종 시스템 요구 사항은 공개 시 다운로드 페이지에 안내합니다.',
     summary: released ? 'Windows용 Free와 Pro를 각각 Microsoft Store에서 설치할 수 있습니다. 무료로 시작하거나 Pro 기능을 체험해보세요.' : `첫 공개 버전 ${version}은 무료로 제공할 예정입니다. 대한민국 Microsoft Store 출시를 준비하고 있으며 출시일은 아직 정하지 않았습니다.`,
     freeAnswer: `Free는 무료로 사용할 수 있으며, 문서 한 개에 최상위 블록을 최대 ${editions.blockLimit}개, 미디어를 최대 ${editions.mediaLimit}개까지 추가할 수 있습니다.`,
     priceAnswer: released ? `Pro는 ${editions.trialDays}일 무료 체험을 제공하며, 일회성 구매 가격은 USD $${editions.proPriceUSD.toFixed(2)}입니다. 체험 기간과 구매 후에는 이 두 개수 제한이 해제됩니다. 지역별 가격은 Microsoft Store에서 확인하세요.` : '가격과 체험 조건은 공개 시 안내합니다.',

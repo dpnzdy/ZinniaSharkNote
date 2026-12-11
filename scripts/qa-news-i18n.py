@@ -16,7 +16,8 @@ import {config} from './src/config.mjs';
 const messages={
   saving:'현재 앱은 Ctrl+S로 파일에 저장하며, 종료 시 변경된 문서마다 저장·버리기·취소를 선택합니다. 작업 이어하기와 주기적 복구 사본 기록은 제공하지 않습니다.',
   history:'이전 1.0 버전에는 로컬 작업 이어하기가 있었으나 현재 Windows 앱에서는 제거되었습니다.',
-  platforms:'Windows는 현재 앱 안내, Android는 개발 상태를 구분합니다.',
+  platforms:'현재 배포 중인 앱의 기능과 사용 방법을 확인하세요.',
+  autosave:release.windowsAutosave,
   legacy:'· 남아 있는 작업 문서나 복구 사본은 파일 → 이전 버전 문서 내보내기에서 새 .adq 파일로 내보낼 수 있습니다. 현재 문서의 자동 보존 기능이 아닙니다.'
 };
 console.log(JSON.stringify({publicBase:config.publicSiteUrl,version:release.version,date:release.date,locales:Object.fromEntries(locales.map(l=>[l,{
@@ -56,7 +57,8 @@ with sync_playwright() as p:
                 assert expected['releaseDate'] in history.inner_text()
                 assert expected['firstDate'] in history.inner_text()
                 assert expected['history'] in history.inner_text()
-                assert expected['saving'] in page.locator('main>article>section').first.inner_text()
+                current = page.locator('main>article>section').first.inner_text()
+                assert expected['saving'] in current and expected['autosave'] in current
                 for edition, product in [('free','9NKD9SB9HXMM'),('pro','9PFRH9QLST85')]:
                     assert page.locator(f'[data-edition={edition}]').get_attribute('href') == f'https://apps.microsoft.com/detail/{product}'
                 assert page.locator('[data-edition=free]').evaluate('(e)=>getComputedStyle(e).color') == 'rgb(255, 255, 255)'
@@ -65,8 +67,10 @@ with sync_playwright() as p:
                 assert expected['platforms'] in page.locator('.intro-copy').inner_text()
                 assert expected['legacy'] in page.locator('#windows').inner_text()
                 assert 'Google Play' in page.locator('#android').inner_text()
-                assert 'TalkBack' in page.locator('#android').inner_text()
-                for amount in ['8 MiB','16 MiB','32 MiB','128 MiB','256 MiB']:
+                assert 'Markdown' in page.locator('#android').inner_text()
+                assert page.locator('#android [data-play-link]').get_attribute('href') == 'https://play.google.com/store/apps/details?id=com.zinniashark.note'
+                assert expected['autosave'] in page.locator('#windows').inner_text()
+                for amount in ['8 MiB','16 MiB','32 MiB','128 MiB','256 MiB','352 MiB']:
                     assert amount in page.locator('#media').inner_text()
                 assert page.locator('.help-jump a').count() == 4
                 for section in ['windows','editions','android','media']:

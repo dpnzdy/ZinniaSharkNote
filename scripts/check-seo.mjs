@@ -49,23 +49,28 @@ for(const page of pages) {
       for(const code of pageLocales(page.id))assert.ok(bar.includes(`href="../${code}/${page.id}.html" lang="${code}"`));
     }
     const scripts=[...html.matchAll(/<script type="application\/ld\+json" id="app-structured-data">([\s\S]*?)<\/script>/g)];
-    if(['index','download'].includes(page.id) && release.released) {
+    if(['index','download'].includes(page.id)) {
       assert.equal(scripts.length,1);
       const data=JSON.parse(scripts[0][1]);
       assert.equal(data['@context'],'https://schema.org');
       const webpage=data['@graph'].find(item=>item['@type']==='WebPage');
       assert.equal(webpage.url,canonical); assert.equal(webpage.inLanguage,locale);
       const apps=data['@graph'].filter(item=>item['@type']==='SoftwareApplication');
-      assert.equal(apps.length,2);
+      const expectedApps = release.released ? [
+        { url:release.storeUrl, price:0, os:release.systemRequirements },
+        { url:release.proStoreUrl, price:config.windowsEditions.proPriceUSD, os:release.systemRequirements },
+      ] : [];
+      expectedApps.push({ url:release.android.storeUrl, price:0, os:release.androidRequirements });
+      assert.equal(apps.length,expectedApps.length);
       const visible=html.slice(html.indexOf('<main'),html.indexOf('</main>')).replace(/<script[\s\S]*?<\/script>/g,'');
       for(const [i,app] of apps.entries()) {
         assert.equal(app.applicationCategory,'ProductivityApplication');
-        assert.equal(app.operatingSystem,translate(release.systemRequirements,locale));
+        assert.equal(app.operatingSystem,translate(expectedApps[i].os,locale));
         assert.ok(!('softwareVersion' in app) && !('datePublished' in app),'Historical release facts are not current app metadata');
         assert.ok(!('aggregateRating' in app) && !('review' in app),'No invented reviews');
-        assert.equal(app.downloadUrl,i?release.proStoreUrl:release.storeUrl);
+        assert.equal(app.downloadUrl,expectedApps[i].url);
         assert.equal(app.offers.url,app.downloadUrl);
-        assert.equal(app.offers.price,i?config.windowsEditions.proPriceUSD:0);
+        assert.equal(app.offers.price,expectedApps[i].price);
         assert.equal(app.offers.priceCurrency,'USD');
         assert.ok(visible.includes(`href="${app.offers.url}"`));
         assert.ok(visible.includes(esc(app.description)),`${locale}/${page.id}: app description appears in visible content`);

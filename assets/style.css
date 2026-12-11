@@ -104,10 +104,13 @@ body { max-width: 1080px; margin-inline: auto; background: white; --ink: #163354
 .editions p { margin-block: 8px; }
 .editions .store-button { margin: 0; width: auto; max-width: none; font-size: 14px; }
 .edition-android { padding: 16px; margin-bottom: 32px; background: #f4f7fa; }
-.edition-android a { color: #14558e; text-decoration: underline; }
+/* Keep the install action button distinct from the documentation links. */
+.edition-android p a { color: #14558e; text-decoration: underline; }
+.edition-android .edition-actions { margin-block: 16px; }
+#android, #windows { scroll-margin-top: 100px; }
+.note-lead .hero-actions > .store-button { margin-top: 0; width: auto; max-width: 100%; white-space: normal; }
 @media (max-width: 600px) {
   .editions th, .editions td { padding: 8px; font-size: 14px; }
-  .edition-android a { display: block; }
 }
 
 /* Shared language selector; locale pages reuse the same responsive layout and media. */

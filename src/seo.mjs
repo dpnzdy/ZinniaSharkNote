@@ -29,19 +29,23 @@ export function verificationMeta(settings=config, environment=process.env) {
 }
 
 export function appStructuredData(page, locale='ko', translate=value=>value) {
-  if (!['index','download'].includes(page.id) || !config.publicSiteUrl || !release.released) return '';
+  if (!['index','download'].includes(page.id) || !config.publicSiteUrl) return '';
   const url=canonicalUrl(page.id,locale), base=config.publicSiteUrl;
   const publisher={'@id':`${base}#publisher`};
-  const apps=[['free',config.name,release.storeUrl,0,release.freeAnswer],['pro',`${config.name} Pro`,release.proStoreUrl,release.editions.proPriceUSD,release.priceAnswer]];
+  const apps=release.released ? [
+    ['windows-free',config.name,release.storeUrl,0,release.systemRequirements,release.freeAnswer],
+    ['windows-pro',`${config.name} Pro`,release.proStoreUrl,release.editions.proPriceUSD,release.systemRequirements,release.priceAnswer],
+  ] : [];
+  apps.push(['android',config.name,release.android.storeUrl,0,release.androidRequirements,release.androidDescription]);
   const data={
     '@context':'https://schema.org',
     '@graph':[
       {'@type':'Organization',...publisher,name:'ZINNIASHARK',url:canonicalUrl('index','ko')},
       {'@type':'WebPage','@id':`${url}#webpage`,url,name:translate(pageTitle(page)),description:translate(page.description),inLanguage:locale,publisher,
-        about:apps.map(([edition])=>({'@id':`${base}#windows-${edition}`}))},
-      ...apps.map(([edition,name,storeUrl,price,description])=>({
-        '@type':'SoftwareApplication','@id':`${base}#windows-${edition}`,name,
-        applicationCategory:'ProductivityApplication',operatingSystem:translate(release.systemRequirements),
+        about:apps.map(([id])=>({'@id':`${base}#${id}`}))},
+      ...apps.map(([id,name,storeUrl,price,operatingSystem,description])=>({
+        '@type':'SoftwareApplication','@id':`${base}#${id}`,name,
+        applicationCategory:'ProductivityApplication',operatingSystem:translate(operatingSystem),
         url:canonicalUrl('download',locale),downloadUrl:storeUrl,
         image:new URL('assets/app-icon.webp?v=20261108',base).href,
         description:translate(page.id==='download'?description:release.description),publisher,

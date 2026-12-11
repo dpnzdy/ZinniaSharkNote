@@ -8,15 +8,21 @@ export const config = {
   releaseStatus: 'released',
   plannedVersion: '1.0',
   storeUrl: 'https://apps.microsoft.com/detail/9NKD9SB9HXMM',
-  // Current Windows offers confirmed by the owner on 2026-11-24.
-  // The version/date below describe the separately verified historical release record.
+  // Public packages and offers checked in the Store catalog on 2026-12-11.
   windowsEditions: {
+    freeVersion: '1.1.7.0',
+    proVersion: '1.0.8.0',
     proStoreUrl: 'https://apps.microsoft.com/detail/9PFRH9QLST85',
     trialDays: 30,
     proPriceUSD: 15.99,
     blockLimit: 500,
     mediaLimit: 15,
   },
+  android: {
+    storeUrl: 'https://play.google.com/store/apps/details?id=com.zinniashark.note',
+    version: '1.1.0',
+  },
+  // Historical Microsoft Store rename release.
   releaseVersion: '1.0.2.0',
   releaseDate: '2026-11-06',
   publicSiteUrl: 'https://dpnzdy.github.io/ZinniaSharkNote/',

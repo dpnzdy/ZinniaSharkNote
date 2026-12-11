@@ -2,22 +2,22 @@
 
 검색 노출에 영향을 주는 변경을 할 때는 [검색 노출 개선·운영 가이드](SEO-GUIDE.md)의 적용 순서와 변경 시 점검표를 참고하세요.
 
-다국어 정적 제품 사이트입니다. 소개·다운로드·지원·사용 가이드·설치 안내·문제 해결·버전 소식·개발 소식 페이지는 한국어·영어·독일어·스페인어·프랑스어·일본어로 제공하며 나머지 문서는 현재 한국어입니다. 앱은 Microsoft Store에 공개되어 있으며, 이 프로젝트는 공식 다운로드·설치·지원 안내를 제공합니다. 웹사이트 변경의 원격 반영은 GitHub Pages 배포 상태와 별개로 확인합니다.
+다국어 정적 제품 사이트입니다. 소개·다운로드·지원·사용 가이드·설치 안내·문제 해결·버전 소식·개발 소식 페이지는 한국어·영어·독일어·스페인어·프랑스어·일본어로 제공하며 나머지 문서는 현재 한국어입니다. Windows Free·Pro는 Microsoft Store에서, Android 앱은 Google Play에서 공개되었습니다. 이 사이트는 공식 다운로드·설치·지원 안내를 제공합니다. 웹사이트 변경의 원격 반영은 GitHub Pages 배포 상태와 별개로 확인합니다.
 
 ## 페이지
 
 - `index.html`: 소개·기능 예시·실제 앱 화면·미디어 체험·샘플 문서.
-- `download.html`: Microsoft Store 무료 다운로드, 공개 버전·배포일과 설치 조건.
+- `download.html`: Microsoft Store의 Windows Free·Pro 설치와 에디션 비교, Android Google Play 설치.
 - `guide.html`: 편집·미디어·파일 저장과 다시 열기·비밀번호·설정.
 - `support.html`: 문의 이메일·FAQ 검색·문제 해결 바로가기.
 - `privacy.html`: 웹사이트 개인정보 안내. 앱 방침과 별개입니다.
 - `installation.html`: Windows x64·WebView2·저장 폴더·첫 문서·업데이트와 제거 준비.
 - `troubleshooting.html`: 실행·저장·열기·미디어·암호·실행 취소 문제 해결.
-- `releases.html`: 1.0.2.0 이름 변경 업데이트와 공개판의 알려진 제한.
-- `development.html`: 현재 Windows 수동 저장·구버전 작업 내보내기, Free/Pro 안내와 Android 개발 상태·미디어 한도.
+- `releases.html`: 현재 Windows Free·Pro 배포 버전, 1.0.2.0 이름 변경 기록과 알려진 제한.
+- `development.html`: Windows 수동·자동 저장, 구버전 작업 내보내기, Android 기능·설치와 미디어 한도.
 - `policies.html`: 정책 목록·운영자·공개 전 확정 항목.
 - `app-privacy.html`: 2026년 11월 1일 시행 Windows 앱 개인정보처리방침.
-- `android-app-privacy.html`: 2026년 11월 13일 시행 Android 앱 개인정보처리방침. 정책 공개가 앱 출시를 뜻하지는 않습니다.
+- `android-app-privacy.html`: 2026년 12월 9일 시행 Android 앱 개인정보처리방침 v1.2.
 - `eula.html`, `license.html`, `lifecycle.html`: 이용약관·무료 배포·지원 정책 검토 초안.
 - `support-consent.html`: 선택 진단·비필수 제안의 수집·이용 및 국외 이전 별도 동의 안내. 서버 전송 없이 이용자가 직접 메일을 작성합니다.
 
@@ -171,7 +171,7 @@ Free 공식 주소는 https://apps.microsoft.com/detail/9NKD9SB9HXMM, Pro는 htt
 
 `npm run build`는 HTML 80개와 `sitemap.xml`을 생성합니다. 사이트맵은 색인이 허용된 언어별 대표 URL 56개를 포함하고, 기존 정책 초안·목록의 `noindex`와 루트 중복 별칭은 제외합니다. 루트 한국어 문서의 canonical·og:url은 `/ko/` 주소를 가리키며, 기존 루트 주소의 접근과 언어 선택 기능은 유지합니다. x-default는 영어 대표 문서를 사용합니다. 주요 페이지 푸터의 언어 링크는 JavaScript 없이도 동작하며, JavaScript 사용 시 선택한 언어·쿼리·앵커를 보존합니다.
 
-소개·다운로드에는 현재 Windows Free·Pro의 앱 JSON-LD를 생성합니다. 상품 가격·Store 주소와 설명은 공통 제품 정보에서 가져오고, 과거 릴리스 버전·날짜나 Android 출시를 현재 상품 정보로 추정하지 않습니다. 평점·후기는 임의로 생성하지 않습니다.
+소개·다운로드에는 현재 Windows Free·Pro 및 Android의 앱 JSON-LD를 생성합니다. 설치 링크와 가격은 공통 제품 정보를 사용하고, 과거 Windows 릴리스 버전·날짜는 변경 이력에 표시합니다. 평점·후기는 임의로 생성하지 않습니다.
 
 검색엔진 인증은 `src/config.mjs`의 `seo.verification`에 각 도구가 발급한 `content` 값만 설정합니다. 또는 `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `NAVER_SITE_VERIFICATION` 빌드 환경 변수를 사용할 수 있습니다. 빈 값이면 태그가 나오지 않습니다. Google·Bing의 실제 발급값은 설정에 반영했습니다. 네이버는 프로젝트 경로가 아닌 호스트 루트에서 별도 인증해야 합니다. 계정의 소유권 확인과 사이트맵 제출 완료 여부는 SEO-GUIDE.md의 진행 상태에서 별도로 관리합니다. 자세한 설정·유지 방법은 [SEO-GUIDE.md](SEO-GUIDE.md)의 구현 현황을 참고하세요.
 
