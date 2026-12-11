@@ -77,7 +77,7 @@ function windowsVersionNote(locale) {
 }
 export const policyPages=documents.map(([id,title,file,description])=>({
   id,title,description,policy:true,policyStatus:policyStatus(id),
-  socialImage:id==='android-app-privacy'?'assets/app-icon.webp?v=20261108':undefined,
+  socialImage:id==='android-app-privacy'?config.appIcon:undefined,
   socialImageAlt:id==='android-app-privacy'?'ZinniaShark Note 앱 아이콘':undefined,
   render:(locale='ko')=>`${pageIntro('PRODUCT POLICIES',title,description)}<article class="container legal-content policy-content">${platformLinks(id)}${id==='app-privacy'?windowsVersionNote(locale):''}${policyStatus(id)==='draft'?draftNotice():`<p class="policy-effective">시행일: ${effectiveLabel(id)} · 문서 버전 ${config.policies[id].version}</p>`}${markdown(readFileSync(new URL(`../content/policies/${locale==='en'?'en/':''}${file}`,import.meta.url),'utf8'))}<a href="policies.html">정책·라이선스 목록으로</a></article>`,
 }));

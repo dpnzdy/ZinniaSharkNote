@@ -1,6 +1,10 @@
 // Store URL, release version and prices must come from the confirmed public listing.
+const iconRevision = '10412402';
+
 export const config = {
   name: 'ZinniaShark Note',
+  appIcon: `assets/app-icon.webp?v=${iconRevision}`,
+  favicon: `assets/favicon.png?v=${iconRevision}`,
   previousName: 'Adequora Writer',
   renameStatus: 'published',
   firstReleaseDate: '2026-11-03',

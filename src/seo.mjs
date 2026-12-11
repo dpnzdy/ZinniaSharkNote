@@ -47,7 +47,7 @@ export function appStructuredData(page, locale='ko', translate=value=>value) {
         '@type':'SoftwareApplication','@id':`${base}#${id}`,name,
         applicationCategory:'ProductivityApplication',operatingSystem:translate(operatingSystem),
         url:canonicalUrl('download',locale),downloadUrl:storeUrl,
-        image:new URL('assets/app-icon.webp?v=20261108',base).href,
+        image:new URL(config.appIcon,base).href,
         description:translate(page.id==='download'?description:release.description),publisher,
         offers:{'@type':'Offer',url:storeUrl,price,priceCurrency:'USD'},
       })),
