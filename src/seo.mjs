@@ -33,8 +33,8 @@ export function appStructuredData(page, locale='ko', translate=value=>value) {
   const url=canonicalUrl(page.id,locale), base=config.publicSiteUrl;
   const publisher={'@id':`${base}#publisher`};
   const apps=release.released ? [
-    ['windows-free',config.name,release.storeUrl,0,release.systemRequirements,release.freeAnswer],
-    ['windows-pro',`${config.name} Pro`,release.proStoreUrl,release.editions.proPriceUSD,release.systemRequirements,release.priceAnswer],
+    ['windows-free',config.name,release.storeUrl,0,release.systemRequirements,release.freeDownloadDescription],
+    ['windows-pro',`${config.name} Pro`,release.proStoreUrl,release.editions.proPriceUSD,release.systemRequirements,release.proDownloadDescription],
   ] : [];
   apps.push(['android',config.name,release.android.storeUrl,0,release.androidRequirements,release.androidDescription]);
   const data={

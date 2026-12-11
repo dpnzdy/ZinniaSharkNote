@@ -601,5 +601,14 @@
   "저장한 HTML 파일을 브라우저에서 열어 봅니다. 문서의 현재 내용과 포함된 미디어가 HTML 한 파일에 들어갑니다. 앱에서 계속 편집할 내용은 .adq에도 저장하세요.": "Open the saved HTML file in a browser. One HTML file contains the current document and its embedded media. Save your edits to .adq as well if you want to keep editing in the app.",
   "비밀번호로 보호된 문서는 암호화되지 않은 HTML을 저장한다는 확인을 거칩니다.": "For password-protected documents, confirm that the exported HTML will be saved without encryption.",
   "Android 편집기 더보기 메뉴 아래쪽에 표시된 Export to HTML 항목": "Export to HTML near the bottom of the Android editor’s More menu",
-  "편집 화면 · 더보기 → HTML로 내보내기(Export to HTML)": "Editor · More → Export to HTML"
+  "편집 화면 · 더보기 → HTML로 내보내기(Export to HTML)": "Editor · More → Export to HTML",
+  "ZinniaShark Note 다운로드": "Download ZinniaShark Note",
+  "사용하는 기기에 맞춰 설치하세요.": "Choose the installer for your device.",
+  "무료 · 문서당 최상위 블록 {blockLimit}개, 미디어 {mediaLimit}개": "Free · {blockLimit} top-level blocks and {mediaLimit} media items per document",
+  "Windows Free 받기": "Get Windows Free",
+  "{trialDays}일 무료 체험 · 문서당 블록·미디어 개수 제한 해제": "{trialDays}-day free trial · Document block and media count limits removed",
+  "Windows Pro 받기": "Get Windows Pro",
+  "무료 설치": "Install for free",
+  "지역별 가격은 Microsoft Store에서 확인하세요.": "Check Microsoft Store for regional pricing.",
+  "Windows 설치 옵션 보기": "View Windows install options"
 }

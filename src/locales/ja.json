@@ -601,5 +601,14 @@
   "저장한 HTML 파일을 브라우저에서 열어 봅니다. 문서의 현재 내용과 포함된 미디어가 HTML 한 파일에 들어갑니다. 앱에서 계속 편집할 내용은 .adq에도 저장하세요.": "保存した HTML ファイルをブラウザーで開きます。文書の現在の内容とメディアが 1 つの HTML ファイルに入ります。アプリで編集を続ける場合は .adq にも変更を保存してください。",
   "비밀번호로 보호된 문서는 암호화되지 않은 HTML을 저장한다는 확인을 거칩니다.": "パスワードで保護された文書では、暗号化されていない HTML を保存することを確認します。",
   "Android 편집기 더보기 메뉴 아래쪽에 표시된 Export to HTML 항목": "Android エディターのその他メニュー下部に表示された Export to HTML 項目",
-  "편집 화면 · 더보기 → HTML로 내보내기(Export to HTML)": "編集画面 · その他 → HTML に書き出す（Export to HTML）"
+  "편집 화면 · 더보기 → HTML로 내보내기(Export to HTML)": "編集画面 · その他 → HTML に書き出す（Export to HTML）",
+  "ZinniaShark Note 다운로드": "ZinniaShark Note のダウンロード",
+  "사용하는 기기에 맞춰 설치하세요.": "お使いの端末に合わせてインストールしてください。",
+  "무료 · 문서당 최상위 블록 {blockLimit}개, 미디어 {mediaLimit}개": "無料 · 文書ごとに最上位ブロック {blockLimit} 個、メディア {mediaLimit} 個まで",
+  "Windows Free 받기": "Windows Free を入手",
+  "{trialDays}일 무료 체험 · 문서당 블록·미디어 개수 제한 해제": "{trialDays} 日間の無料体験 · 文書ごとのブロックとメディアの個数制限を解除",
+  "Windows Pro 받기": "Windows Pro を入手",
+  "무료 설치": "インストール無料",
+  "지역별 가격은 Microsoft Store에서 확인하세요.": "地域ごとの価格は Microsoft Store でご確認ください。",
+  "Windows 설치 옵션 보기": "Windows のインストール方法を見る"
 }

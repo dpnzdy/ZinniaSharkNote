@@ -39,11 +39,30 @@ export function storeActions() {
   if (!release.released) return `<button class="button store-button" disabled>${icon('windows')}Microsoft Store 출시 준비 중</button>`;
   return `<div class="edition-actions"><a class="button store-button" ${releaseLink()}>${icon('windows')}Free 받기 ${icon('external')}</a><a class="button button-outline store-button" ${releaseLink('pro')}>Pro ${release.editions.trialDays}일 무료 체험 ${icon('external')}</a></div>`;
 }
-export function androidAction() {
-  return `<a class="button button-outline store-button" href="${esc(release.android.storeUrl)}" target="_blank" rel="noopener" data-play-link>Google Play에서 설치 ${icon('external')}</a>`;
+export function androidAction(primary = false) {
+  return `<a class="button${primary ? '' : ' button-outline'} store-button" href="${esc(release.android.storeUrl)}" target="_blank" rel="noopener" data-play-link>Google Play에서 설치 ${icon('external')}</a>`;
 }
 export function editionComparison() {
-  return `<section id="editions" class="container preparation edition-comparison"><h2>Windows 에디션 비교</h2><p>${release.freeAnswer}</p><p>${release.priceAnswer}</p><div class="policy-table" role="region" aria-label="Windows Free와 Pro 비교" tabindex="0"><table><thead><tr><th scope="col">항목</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead><tbody><tr><th scope="row">현재 배포 버전</th><td>${release.editions.freeVersion}</td><td>${release.editions.proVersion}</td></tr><tr><th scope="row">가격</th><td>무료</td><td>${release.proPrice} · 일회성 구매</td></tr><tr><th scope="row">무료 체험</th><td>기간 제한 없이 무료</td><td>${release.editions.trialDays}일</td></tr><tr><th scope="row">문서당 최상위 블록</th><td>${release.editions.blockLimit}개</td><td>개수 제한 해제</td></tr><tr><th scope="row">문서당 미디어</th><td>${release.editions.mediaLimit}개</td><td>개수 제한 해제</td></tr><tr><th scope="row">설치 방식</th><td colspan="2">별도 Microsoft Store 앱</td></tr><tr><th scope="row">파일 저장</th><td colspan="2">수동 저장 또는 활성 문서 자동 저장</td></tr></tbody></table></div><p>Pro의 개수 제한 해제는 파일 용량·구조·메모리 등 기술적 제한의 해제를 뜻하지 않습니다.</p><p>체험이 끝나기 전에 문서를 .adq 파일로 저장하세요. Pro 체험 종료 후 앱 실행과 구매 조건은 Microsoft Store 안내를 확인하세요.</p>${storeActions()}</section>`;
+  const { editions } = release;
+  return `<section id="editions" class="container download-section edition-comparison">
+    <h2>Windows 에디션 비교</h2>
+    <p>Free와 Pro는 별도 앱입니다.</p>
+    <div class="policy-table" role="region" aria-label="Windows Free와 Pro 비교" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">항목</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">가격</th><td>무료</td><td>${release.proPrice} · 일회성 구매</td></tr>
+          <tr><th scope="row">무료 체험</th><td>기간 제한 없이 무료</td><td>${editions.trialDays}일</td></tr>
+          <tr><th scope="row">문서당 최상위 블록</th><td>${editions.blockLimit}개</td><td>개수 제한 해제</td></tr>
+          <tr><th scope="row">문서당 미디어</th><td>${editions.mediaLimit}개</td><td>개수 제한 해제</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>지역별 가격은 Microsoft Store에서 확인하세요.</p>
+    <p class="download-platform-links"><a href="#windows">Windows 설치 옵션 보기</a></p>
+    <p>Pro의 개수 제한 해제는 파일 용량·구조·메모리 등 기술적 제한의 해제를 뜻하지 않습니다.</p>
+    <p>체험이 끝나기 전에 문서를 .adq 파일로 저장하세요. Pro 체험 종료 후 앱 실행과 구매 조건은 Microsoft Store 안내를 확인하세요.</p>
+  </section>`;
 }
 const brand = () => `<a class="brand" href="index.html" aria-label="${esc(config.name)} 홈"><img src="${esc(config.appIcon)}" width="38" height="38" alt=""><span>${esc(config.name)}</span></a>`;
 export function header(active) {
@@ -55,9 +74,10 @@ export function footer(pageId) {
 }
 export function shell(page, content) {
   const title=pageTitle(page);
+  const stylesheet = page.styleRevision ? `assets/style.css?v=${page.styleRevision}` : 'assets/style.css';
   const publicUrl=canonicalUrl(page.id);
   const sharing=publicUrl ? `<link rel="canonical" href="${esc(publicUrl)}"><meta property="og:url" content="${esc(publicUrl)}"><meta property="og:image" content="${esc(new URL(page.socialImage||config.appScreenshot.src,config.publicSiteUrl).href)}"><meta property="og:image:alt" content="${esc(page.socialImageAlt||config.appScreenshot.alt)}">` : '';
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(page.description)}">${page.policy && page.policyStatus!=='final'?'<meta name="robots" content="noindex,follow">':''}<meta name="theme-color" content="#f9fafc">${sharing}${verificationMeta()}${appStructuredData(page)}${languageAlternates(page.id)}<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(page.description)}"><link rel="icon" type="image/png" href="${esc(config.favicon)}"><link rel="stylesheet" href="assets/style.css"><script src="assets/language.js" defer></script><script src="assets/site.js" defer></script></head><body data-page="${page.id}">${header(page.id)}<main id="main" tabindex="-1">${documentLanguages(page.id)}${content}</main>${footer(page.id)}<div class="toast" role="status" aria-live="polite" hidden></div></body></html>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(page.description)}">${page.policy && page.policyStatus!=='final'?'<meta name="robots" content="noindex,follow">':''}<meta name="theme-color" content="#f9fafc">${sharing}${verificationMeta()}${appStructuredData(page)}${languageAlternates(page.id)}<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(page.description)}"><link rel="icon" type="image/png" href="${esc(config.favicon)}"><link rel="stylesheet" href="${esc(stylesheet)}"><script src="assets/language.js" defer></script><script src="assets/site.js" defer></script></head><body data-page="${page.id}">${header(page.id)}<main id="main" tabindex="-1">${documentLanguages(page.id)}${content}</main>${footer(page.id)}<div class="toast" role="status" aria-live="polite" hidden></div></body></html>`;
 }
 export const eyebrow = (text, dot = false) => `<p class="eyebrow">${dot?'<span class="status-dot"></span>':''}${text}</p>`;
 export function pageIntro(kicker,title,description) {

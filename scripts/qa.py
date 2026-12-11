@@ -82,7 +82,7 @@ with sync_playwright() as p:
         assert store.get_attribute('href')==settings['storeUrl']
         assert store.get_attribute('target')=='_blank'
         assert store.get_attribute('rel')=='noopener'
-        assert page.locator('.store-card a[data-edition=pro]').get_attribute('href')==settings['windowsEditions']['proStoreUrl']
+        assert page.locator('#windows a[data-edition=pro]').get_attribute('href')==settings['windowsEditions']['proStoreUrl']
         assert 'USD $15.99' in page.locator('#editions').inner_text()
         assert '500' in page.locator('#editions').inner_text() and '15' in page.locator('#editions').inner_text()
         assert '출시 준비 중' not in page.locator('main').inner_text()

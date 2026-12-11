@@ -42,9 +42,21 @@ with sync_playwright() as p:
                 for value in ['USD $15.99','500','15','30']:
                     assert value in comparison.inner_text(), (locale, value)
                 for edition, product in [('free','9NKD9SB9HXMM'),('pro','9PFRH9QLST85')]:
-                    button = page.locator(f'.store-card [data-edition={edition}]')
+                    button = page.locator(f'#windows [data-edition={edition}]')
                     assert button.get_attribute('href') == f'https://apps.microsoft.com/detail/{product}'
                     assert button.get_attribute('target') == '_blank'
+                android = page.locator('#android [data-play-link]')
+                assert android.get_attribute('href') == 'https://play.google.com/store/apps/details?id=com.zinniashark.note'
+                assert android.get_attribute('target') == '_blank'
+                install_links = page.locator('.download-choices [data-store-link], .download-choices [data-play-link]')
+                assert install_links.count() == 3
+                page.set_viewport_size({'width':390, 'height':844})
+                for button in install_links.all():
+                    box = button.bounding_box()
+                    assert box and box['height'] >= 44 and box['y'] + box['height'] <= 844, (locale, box)
+                for anchor in ('windows', 'editions', 'android'):
+                    assert page.locator(f'#{anchor}').count() == 1
+                    assert page.locator(f'main a[href="#{anchor}"]').count() >= 1
                 page.screenshot(path=str(QA / f'editions-{locale}-download-mobile.png'), full_page=True)
             if name == 'support':
                 faq_download = page.locator('.faq-item').nth(1)

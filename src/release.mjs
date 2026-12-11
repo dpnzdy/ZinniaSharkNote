@@ -33,6 +33,8 @@ export function releaseInfo(settings = config) {
     android: settings.android,
     androidRequirements: 'Android 8.0 이상',
     androidDescription: 'Android에서 글, 표, 사진, 오디오와 비디오를 편집하고 .adq 파일로 저장하세요.',
+    freeDownloadDescription: `무료 · 문서당 최상위 블록 ${editions.blockLimit}개, 미디어 ${editions.mediaLimit}개`,
+    proDownloadDescription: `${editions.trialDays}일 무료 체험 · 문서당 블록·미디어 개수 제한 해제`,
     windowsVersions: `Windows Free ${editions.freeVersion} · Pro ${editions.proVersion}`,
     windowsAutosave: '설정 → 일반 설정 → 문서 자동 저장에서 활성 문서 자동 저장을 켤 수 있습니다. 기본값은 꺼짐이며, 새 문서는 첫 저장에서 위치와 이름을 지정하세요.',
     storeUrl: released ? storeUrl : null,

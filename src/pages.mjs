@@ -38,19 +38,54 @@ function home() {
 }
 
 function download() {
-  return `${pageIntro('WINDOWS & ANDROID','다운로드','Windows는 Microsoft Store에서, Android는 Google Play에서 설치하세요.')}
-    <nav class="container help-jump" aria-label="플랫폼별 다운로드"><a href="#windows">Windows · Microsoft Store</a><a href="#android">Android · Google Play</a></nav>
-    <section id="windows" class="container download-layout"><div class="store-card"><img src="${esc(config.appIcon)}" width="88" height="88" alt="ZinniaShark Note 앱 아이콘"><span class="pill"><span class="status-dot"></span>${release.status}</span><h2>ZinniaShark Note</h2><p>글과 미디어가 함께하는<br>Windows 문서 작성 앱.</p>${storeActions()}<small>${release.released ? release.windowsVersions : release.status}</small><a class="text-link" href="#editions">Windows 에디션 비교 보기 →</a></div><div class="release-information"><div class="info-heading">${icon('monitor')}<h2>설치 전에 알아두세요</h2></div><dl class="requirements"><div><dt>플랫폼</dt><dd>Windows PC · x64</dd></div><div><dt>지원 환경</dt><dd>${release.systemRequirements}</dd></div><div><dt>문서 형식</dt><dd>.adq 문서 <span>Word·한글·PDF 변환 미지원</span></dd></div><div><dt>편집 환경</dt><dd>Microsoft Edge WebView2 Runtime</dd></div><div><dt>배포 경로</dt><dd>Microsoft Store <span>Free와 Pro는 별도 앱입니다.</span></dd></div></dl><div class="callout">${icon('help')}<p>Store에 등록된 최소 OS는 Windows 10 빌드 19045.0 이상입니다. x64 PC와 WebView2 Runtime이 필요하며, 설치 전 Store의 최신 요구 사항을 확인하세요.</p></div></div></section>${release.released ? editionComparison() : ''}
-    <section id="android" class="container preparation">
-      <div class="edition-android">
-        <h2>Android · Google Play</h2>
-        <p>${release.androidDescription}</p>
-        <p>${release.android.version} · <span>${release.androidRequirements}</span></p>
-        <p>무료로 시작할 수 있습니다. 지원 지역에서는 앱에서 Google Play를 통해 Pro 평생 이용권이나 월간·연간 구독을 구매하고 복원할 수 있습니다.</p>
-        <div class="edition-actions">${androidAction()}</div>
-        <p><a href="android-guide.html">${androidGuideTitle}</a> · <a href="development.html#android">Android 앱 안내</a> · <a href="android-app-privacy.html">Android 앱 개인정보처리방침</a></p>
-      </div>
-    </section>${installSummary()}<section class="container release-bottom"><div><span class="section-number">RELEASE NOTES</span><h2>새로운 소식</h2><p>현재 Windows 앱의 저장 방법과 이전 버전의 변경 기록을 확인하세요.</p><a href="releases.html">버전 소식과 알려진 제한 보기 →</a></div><aside class="before-install"><h3>궁금한 점이 있으신가요?</h3><p>지원 환경이나 제품에 대해 궁금한 내용을<br>이메일로 보내주세요.</p><a class="inline-link" href="${mail('설치 및 제품 문의')}">${icon('mail')}${config.email} ${icon('external')}</a><a class="text-link" href="support.html#faq">자주 묻는 질문 보기 ${icon('arrow')}</a></aside></section><section class="container compact-banner"><div>${icon('book')}<span><strong>첫 문서부터 차근차근.</strong> 사용 가이드에서 시작해보세요.</span></div><a class="text-link" href="guide.html">사용 가이드 ${icon('arrow')}</a></section>`;
+  const { editions } = release;
+  return `<header class="container download-heading">
+      <div><h1>ZinniaShark Note 다운로드</h1><p>사용하는 기기에 맞춰 설치하세요.</p></div>
+      <nav aria-label="플랫폼별 다운로드"><a href="#windows">Windows</a><a href="#android">Android</a></nav>
+    </header>
+    <div class="container download-choices">
+      <section id="windows" class="download-platform" aria-labelledby="download-windows-title">
+        <h2 id="download-windows-title">${icon('windows')}<span>Windows</span><small>Microsoft Store</small></h2>
+        ${release.released ? `<div class="download-windows-options">
+          <article class="download-option">
+            <h3>Windows Free</h3>
+            <p>${release.freeDownloadDescription}</p>
+            <a class="button store-button" ${releaseLink()}>Windows Free 받기 ${icon('external')}</a>
+            <small>v${editions.freeVersion}</small>
+          </article>
+          <article class="download-option">
+            <h3>Windows Pro</h3>
+            <p>${release.proDownloadDescription}</p>
+            <a class="button button-outline store-button" ${releaseLink('pro')}>Windows Pro 받기 ${icon('external')}</a>
+            <small><span>${release.proPrice} · 일회성 구매</span> · <span>v${editions.proVersion}</span></small>
+          </article>
+        </div>
+        <p class="download-platform-links"><a href="#editions">Windows 에디션 비교 보기 →</a></p>` : storeActions()}
+      </section>
+      <section id="android" class="download-platform" aria-labelledby="download-android-title">
+        <h2 id="download-android-title">${icon('play')}<span>Android</span><small>Google Play</small></h2>
+        <div class="download-option">
+          <p><span>무료 설치</span> · <span>${release.androidRequirements}</span></p>
+          ${androidAction(true)}
+          <small>v${release.android.version}</small>
+        </div>
+      </section>
+    </div>
+    ${release.released ? editionComparison() : ''}
+    ${installSummary()}
+    <section class="container download-section">
+      <h2>도움이 필요하신가요?</h2>
+      <ul class="download-help-links">
+        <li><a href="guide.html">Windows 사용 가이드</a></li>
+        <li><a href="android-guide.html">${androidGuideTitle}</a></li>
+        <li><a href="troubleshooting.html">문제 해결</a></li>
+        <li><a href="support.html#faq">자주 묻는 질문 보기</a></li>
+        <li><a href="releases.html">버전 소식과 알려진 제한 보기 →</a></li>
+        <li><a href="development.html#android">Android 앱 안내</a></li>
+        <li><a href="android-app-privacy.html">Android 앱 개인정보처리방침</a></li>
+        <li><a href="${mail('설치 및 제품 문의')}">${icon('mail')}${config.email}</a></li>
+      </ul>
+    </section>`;
 }
 
 const guideNav=[['start','첫 문서 만들기'],['editing','글의 구조와 편집'],['media','이미지·음성·영상'],['save','파일 저장과 다시 열기'],['password','문서 비밀번호'],['settings','나에게 맞는 작업 환경']];
@@ -74,7 +109,7 @@ function privacy() {
 export const pages = [
   policyIndex, ...policyPages, ...helpPages, consentPage, developmentPage, phoneGuidePage, androidGuidePage,
   {id:'index',title:'제품 소개',description:'ZinniaShark Note는 글, 표, 사진, 오디오와 비디오를 한 파일에 담는 Windows·Android 문서 편집기입니다.',render:home},
-  {id:'download',title:'다운로드',description:'ZinniaShark Note를 다운로드하세요. Windows Free·Pro는 Microsoft Store에서, Android 앱은 Google Play에서 설치할 수 있습니다.',render:download},
+  {id:'download',title:'다운로드',description:'ZinniaShark Note를 다운로드하세요. Windows Free·Pro는 Microsoft Store에서, Android 앱은 Google Play에서 설치할 수 있습니다.',showTranslationNotice:false,styleRevision:'20261212',render:download},
   {id:'guide',title:'사용 가이드',description:'문서 작성, 미디어 삽입, 파일 저장과 다시 열기, 문서 비밀번호 등 ZinniaShark Note의 사용 방법을 알아보세요.',render:guide},
   {id:'support',title:'문의·지원',description:`ZinniaShark Note의 자주 묻는 질문과 문의 안내. 일반 문의, 제품 질문, 의견 및 지원 요청은 ${config.email}으로 보내주세요.`,render:support},
   {id:'privacy',title:'웹사이트 개인정보 안내',description:'ZinniaShark Note 웹사이트의 검색, 이메일 문의 및 외부 서비스 이용에 관한 개인정보 안내입니다.',render:privacy},

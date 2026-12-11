@@ -15,7 +15,26 @@ export function realScreen() {
   </figure>`;
 }
 export function installSummary() {
-  return `<section class="container preparation"><h2>설치와 저장, 먼저 확인하세요</h2><div class="help-grid"><article><h3>Windows Free·Pro</h3><p>${release.summary}</p><a href="download.html#editions">Windows 에디션 비교 보기 →</a></article><article><h3>저장 위치</h3><p>동기화되지 않는 로컬 고정 NTFS 드라이브의 폴더를 사용하세요. OneDrive·네트워크 공유·USB 등 이동식 드라이브는 현재 저장 대상으로 지원하지 않습니다.</p><a href="installation.html#storage">저장 위치 선택하기</a></article><article><h3>WebView2 Runtime</h3><p>편집 화면에 Microsoft Edge WebView2 Evergreen Runtime이 필요합니다. 설치·복구 안내를 확인하세요.</p><a href="installation.html#webview2">설치 조건 확인하기</a></article></div><p class="small-copy">문서는 .adq 형식으로 저장합니다. Word·한글·PDF 가져오기·내보내기는 현재 제공하지 않습니다.</p></section>`;
+  return `<section class="container download-section">
+    <h2>설치 전에 알아두세요</h2>
+    <div class="download-requirements">
+      <div>
+        <h3>Windows</h3>
+        <p>${release.systemAnswer}</p>
+        <ul class="download-help-links">
+          <li><a href="installation.html#webview2">설치 조건 확인하기</a></li>
+          <li><a href="installation.html#storage">저장 위치 선택하기</a></li>
+          ${release.released ? '<li><a href="download.html#editions">Windows 에디션 비교 보기 →</a></li>' : ''}
+        </ul>
+      </div>
+      <div>
+        <h3>Android</h3>
+        <p>${release.androidDescription}</p>
+        <p>무료로 시작할 수 있습니다. 지원 지역에서는 앱에서 Google Play를 통해 Pro 평생 이용권이나 월간·연간 구독을 구매하고 복원할 수 있습니다.</p>
+      </div>
+    </div>
+    <p class="download-note">문서는 .adq 형식으로 저장합니다. Word·한글·PDF 가져오기·내보내기는 현재 제공하지 않습니다.</p>
+  </section>`;
 }
 export function helpLinks() {
   return `<section class="container preparation"><h2>필요한 안내를 바로 찾으세요</h2><div class="help-grid"><a class="help-card" href="installation.html"><h3>설치·시작 가이드</h3><p>지원 환경, WebView2와 저장 폴더를 확인합니다.</p></a><a class="help-card" href="troubleshooting.html"><h3>문제 해결</h3><p>실행·저장·문서 열기·미디어 문제를 순서대로 살펴봅니다.</p></a><a class="help-card" href="releases.html"><h3>버전 소식과 알려진 제한</h3><p>공개 상태와 업데이트 전 확인 사항을 안내합니다.</p></a></div></section>`;
