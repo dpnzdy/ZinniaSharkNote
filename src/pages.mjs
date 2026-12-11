@@ -38,7 +38,6 @@ function home() {
 }
 
 function download() {
-  const { editions } = release;
   return `<header class="container download-heading">
       <div><h1>ZinniaShark Note 다운로드</h1><p>사용하는 기기에 맞춰 설치하세요.</p></div>
       <nav aria-label="플랫폼별 다운로드"><a href="#windows">Windows</a><a href="#android">Android</a></nav>
@@ -51,13 +50,12 @@ function download() {
             <h3>Windows Free</h3>
             <p>${release.freeDownloadDescription}</p>
             <a class="button store-button" ${releaseLink()}>Windows Free 받기 ${icon('external')}</a>
-            <small>v${editions.freeVersion}</small>
           </article>
           <article class="download-option">
             <h3>Windows Pro</h3>
             <p>${release.proDownloadDescription}</p>
-            <a class="button button-outline store-button" ${releaseLink('pro')}>Windows Pro 받기 ${icon('external')}</a>
-            <small><span>${release.proPrice} · 일회성 구매</span> · <span>v${editions.proVersion}</span></small>
+            <a class="button store-button" ${releaseLink('pro')}>Windows Pro 받기 ${icon('external')}</a>
+            <small>${release.proPrice} · 일회성 구매</small>
           </article>
         </div>
         <p class="download-platform-links"><a href="#editions">Windows 에디션 비교 보기 →</a></p>` : storeActions()}
@@ -67,7 +65,6 @@ function download() {
         <div class="download-option">
           <p><span>무료 설치</span> · <span>${release.androidRequirements}</span></p>
           ${androidAction(true)}
-          <small>v${release.android.version}</small>
         </div>
       </section>
     </div>

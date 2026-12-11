@@ -44,7 +44,8 @@ for (const page of pages.filter(page => localizedPageIds.includes(page.id))) for
     assert.ok(html.includes(`href="${release.android.storeUrl}" target="_blank" rel="noopener" data-play-link`), `${locale}/${page.id}: Google Play install button`);
   }
   if (page.id==='support') assert.ok(html.includes(`href="${release.android.storeUrl}"`), `${locale}: Google Play support link`);
-  if(page.id==='download') for(const value of ['id="android"',release.android.version,release.editions.freeVersion,release.editions.proVersion,release.proPrice,String(release.editions.trialDays),String(release.editions.blockLimit),String(release.editions.mediaLimit),'id="editions"']) assert.ok(html.includes(value), `${locale}: missing edition fact ${value}`);
+  if(page.id==='download') for(const value of ['id="android"',release.proPrice,String(release.editions.trialDays),String(release.editions.blockLimit),String(release.editions.mediaLimit),'id="editions"']) assert.ok(html.includes(value), `${locale}: missing edition fact ${value}`);
+  if (page.id==='download') assert.doesNotMatch(html, /\bv\d+(?:\.\d+){2,}\b/i, `${locale}: unexpected app version badge`);
   const markup = html.replace(/<script[\s\S]*?<\/script>/g, '');
   for (const [, reference] of markup.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(?:https?:|mailto:|data:)/.test(reference)) continue;
