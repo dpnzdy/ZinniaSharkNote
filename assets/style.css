@@ -312,6 +312,29 @@ html:not([lang=ko]) .requirements dt,html:not([lang=ko]) .requirements dd{min-wi
   }
   .download-windows-options .store-button { margin-top: 0; }
 }
+/* Share the platform heading, four card rows and comparison link across both columns. */
+@media (width > 780px) {
+  .download-choices { row-gap: 0; }
+  .download-platform {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+  .download-platform > :is(.download-windows-options, .download-option) {
+    display: grid;
+    grid-row: 2 / span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .download-platform > .download-option > p {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+  .download-platform > .download-option > .store-button {
+    grid-row: 3;
+    margin-top: 0;
+  }
+}
 .download-platform-links { margin: 8px 0 0; font-size: .85rem; }
 .download-platform-links a, .download-help-links a {
   color: var(--blue-dark);

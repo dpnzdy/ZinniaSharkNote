@@ -106,7 +106,7 @@ function privacy() {
 export const pages = [
   policyIndex, ...policyPages, ...helpPages, consentPage, developmentPage, phoneGuidePage, androidGuidePage,
   {id:'index',title:'제품 소개',description:'ZinniaShark Note는 글, 표, 사진, 오디오와 비디오를 한 파일에 담는 Windows·Android 문서 편집기입니다.',render:home},
-  {id:'download',title:'다운로드',description:'ZinniaShark Note를 다운로드하세요. Windows Free·Pro는 Microsoft Store에서, Android 앱은 Google Play에서 설치할 수 있습니다.',showTranslationNotice:false,styleRevision:'20261212-2',render:download},
+  {id:'download',title:'다운로드',description:'ZinniaShark Note를 다운로드하세요. Windows Free·Pro는 Microsoft Store에서, Android 앱은 Google Play에서 설치할 수 있습니다.',showTranslationNotice:false,styleRevision:'20261212-3',render:download},
   {id:'guide',title:'사용 가이드',description:'문서 작성, 미디어 삽입, 파일 저장과 다시 열기, 문서 비밀번호 등 ZinniaShark Note의 사용 방법을 알아보세요.',render:guide},
   {id:'support',title:'문의·지원',description:`ZinniaShark Note의 자주 묻는 질문과 문의 안내. 일반 문의, 제품 질문, 의견 및 지원 요청은 ${config.email}으로 보내주세요.`,render:support},
   {id:'privacy',title:'웹사이트 개인정보 안내',description:'ZinniaShark Note 웹사이트의 검색, 이메일 문의 및 외부 서비스 이용에 관한 개인정보 안내입니다.',render:privacy},

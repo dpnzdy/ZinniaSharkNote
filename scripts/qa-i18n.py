@@ -53,7 +53,11 @@ with sync_playwright() as p:
                 page.set_viewport_size({'width':1440, 'height':900})
                 free = page.locator('#windows [data-edition=free]').bounding_box()
                 pro = page.locator('#windows [data-edition=pro]').bounding_box()
-                assert free and pro and abs(free['y'] - pro['y']) < 1, (locale, free, pro)
+                play = android.bounding_box()
+                assert free and pro and play, (locale, free, pro, play)
+                for button in (pro, play):
+                    assert abs(free['y'] - button['y']) < 1, (locale, free, button)
+                    assert abs(free['height'] - button['height']) < 1, (locale, free, button)
                 page.set_viewport_size({'width':390, 'height':844})
                 for button in install_links.all():
                     box = button.bounding_box()
