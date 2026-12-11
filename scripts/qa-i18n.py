@@ -85,6 +85,7 @@ with sync_playwright() as p:
                     if href.startswith('#'):
                         assert page.locator('[id="'+href[1:]+'"]').count() == 1
                 if name=='guide':
+                    assert page.locator('.guide-sample, a[href*="04_Adequora_Writer_"]').count()==0
                     for anchor in ['start','editing','media','save','password','settings']:
                         page.locator('.guide-sidebar a[href="#'+anchor+'"]').click()
                         page.wait_for_function('(id)=>location.hash=="#"+id',arg=anchor)

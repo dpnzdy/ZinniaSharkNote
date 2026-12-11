@@ -39,12 +39,7 @@ with sync_playwright() as p:
     page.locator('#features a[href="guide.html#media"]').click()
     page.wait_for_url('**/guide.html#media')
     assert page.locator('#media').is_visible()
-    with page.expect_popup() as popup:
-        page.locator('.guide-sample').click()
-    sample=popup.value
-    sample.wait_for_load_state('load')
-    assert sample.locator('h1').inner_text()=='글과 미디어 자료를 한 문서에'
-    sample.close()
+    assert page.locator('.guide-sample, a[href*="04_Adequora_Writer_"]').count()==0
 
     page.goto(BASE+'support.html',wait_until='networkidle')
     faq_count = page.locator('.faq-item').count()
@@ -166,5 +161,5 @@ with sync_playwright() as p:
     assert not errors,errors
     browser.close()
 
-(QA/'report.json').write_text(json.dumps({'pages':reports,'tests':['homepage sample section removal','media guide link','guide sample popup','FAQ search/reset/keyboard','clipboard email copy','mobile navigation + Escape','guide anchor and active section','Store release state + version/date + direct download navigation','policy draft/final separation','optional support consent'],'consoleErrors':errors},ensure_ascii=False,indent=2),encoding='utf-8')
-print(f'PASS: {len(names)} pages at 4 widths, homepage, guide sample, search, clipboard, mobile navigation, guide anchors. No browser errors.')
+(QA/'report.json').write_text(json.dumps({'pages':reports,'tests':['homepage sample section removal','media guide link','guide sample link removal','FAQ search/reset/keyboard','clipboard email copy','mobile navigation + Escape','guide anchor and active section','Store release state + version/date + direct download navigation','policy draft/final separation','optional support consent'],'consoleErrors':errors},ensure_ascii=False,indent=2),encoding='utf-8')
+print(f'PASS: {len(names)} pages at 4 widths, homepage, guide links, search, clipboard, mobile navigation, guide anchors. No browser errors.')
