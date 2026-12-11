@@ -1,4 +1,5 @@
 import { icon, pageIntro } from './components.mjs';
+import { illustratedSteps } from './illustrated-guide.mjs';
 
 export const phoneGuideTitle = '휴대폰에서 기록하고 PC에서 이어 편집하기';
 
@@ -52,29 +53,16 @@ const steps = [
   },
 ];
 
-function stepFigure(step) {
-  const src = 'assets/phone-to-pc/' + step.file;
-  return `<figure class="phone-guide-figure">
-    <a href="${src}"><img src="${src}" width="${step.width}" height="${step.height}" alt="${step.alt}" loading="lazy" decoding="async"></a>
-    <figcaption>${step.caption}</figcaption>
-  </figure>`;
-}
-
 export const phoneGuidePage = {
   id: 'phone-to-pc',
   title: phoneGuideTitle,
   description,
+  showTranslationNotice: false,
   render: () => `${pageIntro('ANDROID & WINDOWS', phoneGuideTitle, description)}
-    <article class="container legal-content help-content phone-guide">
+    <article class="container legal-content help-content illustrated-guide">
       <p>Android와 Windows에 ZinniaShark Note를 설치하고 두 기기를 같은 Wi-Fi에 연결하세요. 아래는 예제 문서로 촬영한 실제 앱 화면입니다. Android 화면은 영어, Windows 화면은 한국어입니다.</p>
       <p><a href="download.html">Windows·Android 다운로드 안내</a></p>
-      <nav class="help-jump" aria-label="휴대폰에서 PC로 이어 편집하기 목차">
-        ${steps.map(step=>`<a href="#${step.id}">${step.title}</a>`).join('')}
-      </nav>
-      ${steps.map(step=>`<section class="phone-guide-step" id="${step.id}">
-        <div><h2>${step.title}</h2>${step.instructions.map(text=>`<p>${text}</p>`).join('')}</div>
-        ${stepFigure(step)}
-      </section>`).join('')}
+      ${illustratedSteps(steps, 'phone-to-pc', '휴대폰에서 PC로 이어 편집하기 목차')}
       <section id="connection-help">
         <h2>연결하거나 저장할 수 없을 때</h2>
         <p>휴대폰이 목록에 없으면 같은 Wi-Fi에 연결되어 있는지, Android에서 공유가 시작됐는지 확인하세요. Windows에서 기기 다시 찾기를 누르거나 Android 공유 화면의 주소를 주소 직접 입력에 넣으세요.</p>

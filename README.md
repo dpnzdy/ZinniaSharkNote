@@ -9,6 +9,7 @@
 - `index.html`: 소개·기능 예시·실제 앱 화면·미디어 체험·샘플 문서.
 - `download.html`: Microsoft Store의 Windows Free·Pro 설치와 에디션 비교, Android Google Play 설치.
 - `guide.html`: 편집·미디어·파일 저장과 다시 열기·비밀번호·설정.
+- `android-guide.html`: Android 첫 저장·최근 문서·Markdown 가져오기·HTML 내보내기와 실제 앱 화면.
 - `phone-to-pc.html`: Android에서 저장한 ADQ 문서를 같은 Wi-Fi의 Windows PC에서 열고 휴대폰 원본에 저장하는 가이드와 실제 앱 화면.
 - `support.html`: 문의 이메일·FAQ 검색·문제 해결 바로가기.
 - `privacy.html`: 웹사이트 개인정보 안내. 앱 방침과 별개입니다.

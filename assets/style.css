@@ -198,7 +198,7 @@ html:not([lang=ko]) .requirements dt,html:not([lang=ko]) .requirements dd{min-wi
 
 .phone-guide-link { margin-block: 0 20px; }
 .phone-guide-link a { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
-.phone-guide .phone-guide-step {
+.illustrated-guide .guide-step {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
@@ -206,17 +206,17 @@ html:not([lang=ko]) .requirements dt,html:not([lang=ko]) .requirements dd{min-wi
   padding-top: 24px;
   border-top: 1px solid #e2e8f1;
 }
-.phone-guide .phone-guide-step h2 { margin-top: 0; }
-.phone-guide-figure { margin: 0; min-width: 0; }
-.phone-guide-figure a { display: block; }
-.phone-guide-figure img {
+.illustrated-guide .guide-step h2 { margin-top: 0; }
+.guide-screenshot { margin: 0; min-width: 0; }
+.guide-screenshot a { display: block; }
+.guide-screenshot img {
   display: block;
   max-width: 100%;
   height: auto;
   border-radius: 8px;
   box-shadow: 0 0 0 1px #d8dfeb;
 }
-.phone-guide-figure figcaption { margin-top: 9px; color: var(--muted); font-size: 0.875rem; }
+.guide-screenshot figcaption { margin-top: 9px; color: var(--muted); font-size: 0.875rem; }
 @media (max-width: 650px) {
-  .phone-guide .phone-guide-step { grid-template-columns: minmax(0, 1fr); }
+  .illustrated-guide .guide-step { grid-template-columns: minmax(0, 1fr); }
 }
