@@ -1,4 +1,4 @@
-import { writeFile, readFile, stat, mkdir } from 'node:fs/promises';
+import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { pages } from '../src/pages.mjs';
@@ -9,7 +9,6 @@ import { sitemapXml } from '../src/seo.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 if(config.publicSiteUrl && (!/^https:\/\/[^\s"<>]+\/$/.test(config.publicSiteUrl))) throw new Error('Use the confirmed HTTPS site base URL with a trailing slash.');
 if(config.storeUrl && (!config.storeUrl.startsWith('https://') || /[\s"<>]/.test(config.storeUrl))) throw new Error('Use a valid official HTTPS Store URL.');
-await Promise.all([config.sampleAdq,config.sampleHtml].map(f=>stat(path.join(root,f))));
 // Official verification files are static resources, not generated content pages.
 for (const file of config.seo?.verificationFiles || []) {
   if (!/^google[a-f0-9]+\.html$/.test(file)) throw new Error('Unexpected verification filename');

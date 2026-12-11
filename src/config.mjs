@@ -49,6 +49,4 @@ export const config = {
     license: { status: 'draft', version: '0.2', file: 'DISTRIBUTION-AND-LICENSE-POLICY.md' },
     lifecycle: { status: 'draft', version: '0.1', file: 'SUPPORT-LIFECYCLE-AND-UPDATES.md' },
   },
-  sampleAdq: 'docs/04_Adequora_Writer_글과_자료를_한_문서에.adq',
-  sampleHtml: 'docs/04_Adequora_Writer_글과_자료를_한_문서에.html',
 };

@@ -53,7 +53,7 @@ python scripts/qa.py
 - `src/policies.mjs`, `content/policies/`: 정책 화면과 Markdown 원문.
 - `assets/style.css`, `assets/site.js`: 반응형 스타일·메뉴·탭·검색·주소 복사·가이드 목차.
 
-build는 기존 HTML 16개와 언어별 HTML 48개를 생성합니다. 생성 HTML을 직접 편집하지 마세요. docs의 원본 ADQ·HTML은 수정하지 않습니다. 정책 원문은 `../docs-adequora-writer`의 동일 문서에서 복사했으며 수정 시 양쪽을 대조합니다. 앱 개인정보 원본은 `store-submission/APP-PRIVACY-1.0.md`입니다.
+build는 기존 HTML 16개와 언어별 HTML 48개를 생성합니다. 생성 HTML을 직접 편집하지 마세요. 정책 원문은 `../docs-adequora-writer`의 동일 문서에서 복사했으며 수정 시 양쪽을 대조합니다. 앱 개인정보 원본은 `store-submission/APP-PRIVACY-1.0.md`입니다.
 
 ## 다국어 페이지
 
@@ -64,8 +64,8 @@ build는 기존 HTML 16개와 언어별 HTML 48개를 생성합니다. 생성 HT
 - `assets/language.js`는 시스템 설정 따르기와 6개 언어 선택을 제공합니다. 시스템 설정은 브라우저 선호 언어 목록에서 처음 지원되는 언어를 고르며, 지원되는 언어가 없으면 영어를 사용합니다. 지역 코드도 기본 언어로 연결합니다.
 - 번역 대상 8종 문서의 기존 루트 주소는 저장된 선택이나 시스템 언어에 맞는 페이지로 연결합니다. 명시적인 언어별 URL과 미번역 정책·자료 안내 주소는 강제로 다른 언어로 보내지 않습니다. 언어를 바꿀 때 현재 페이지·쿼리·앵커를 유지하며, 미번역 페이지에서는 해당 언어의 소개 페이지로 연결합니다.
 - 언어 선택은 사이트 경로별 브라우저 로컬 저장소에만 보관합니다. 저장소를 사용할 수 없어도 언어 전환은 동작합니다. JavaScript 없이도 언어별 본문·메뉴·FAQ와 대체 언어 링크를 이용할 수 있습니다.
-- 미번역 정책·개인정보·선택 자료 안내·샘플 HTML 링크에는 한국어 페이지 표시가 붙습니다. 실제 앱 화면과 다운로드 샘플 원본은 번역하지 않습니다. 정책의 확정/초안 상태와 시행일도 그대로 유지합니다.
-- 배포할 때 기존 HTML·assets·docs와 함께 위 6개 언어 폴더를 포함하세요. 언어별 canonical·hreflang을 생성하며 GitHub Pages의 `/ZinniaSharkNote/` 하위 경로를 지원합니다.
+- 미번역 정책·개인정보·선택 자료 안내 링크에는 한국어 페이지 표시가 붙습니다. 앱 화면은 촬영 당시 표시 언어를 사용합니다. 정책의 확정/초안 상태와 시행일도 그대로 유지합니다.
+- 배포할 때 기존 HTML·assets와 함께 위 6개 언어 폴더를 포함하세요. 언어별 canonical·hreflang을 생성하며 GitHub Pages의 `/ZinniaSharkNote/` 하위 경로를 지원합니다.
 
 로컬 서버에서 다국어 브라우저 검사를 실행합니다.
 
@@ -88,11 +88,11 @@ python scripts/qa-i18n.py
 npm run check:release
 ```
 
-앱 출시 전 사이트를 먼저 공개할 때도 releaseStatus는 coming-soon으로 유지할 수 있습니다. GitHub Pages 등에서 루트 HTML·assets·docs·.nojekyll을 상대 경로 그대로 제공합니다. 원본 위치로 docs 폴더를 선택하지 마세요. src·scripts·content·.qa는 배포에 필요하지 않습니다.
+앱 출시 전 사이트를 먼저 공개할 때도 releaseStatus는 coming-soon으로 유지할 수 있습니다. GitHub Pages 등에서 루트 HTML·assets·.nojekyll을 상대 경로 그대로 제공합니다. src·scripts·content·.qa는 배포에 필요하지 않습니다.
 
 ## 이름 변경 완료
 
-공식 제품명은 ZinniaShark Note입니다. 이전 이름은 Adequora Writer입니다. Store 제품 ID·샘플 원본은 유지합니다. 2026-11-06 실제 Store 공개와 1.0.1.0→1.0.2.0 업데이트 검증을 확인해 renameStatus를 published로 바꿨습니다. 아래 1.0.2.0 정보는 당시 확인 기록입니다. 현재 Free·Pro 상품 조건과 별도로 관리합니다.
+공식 제품명은 ZinniaShark Note입니다. 이전 이름은 Adequora Writer입니다. Store 제품 ID를 유지합니다. 2026-11-06 실제 Store 공개와 1.0.1.0→1.0.2.0 업데이트 검증을 확인해 renameStatus를 published로 바꿨습니다. 아래 1.0.2.0 정보는 당시 확인 기록입니다. 현재 Free·Pro 상품 조건과 별도로 관리합니다.
 
 2026-11-14 GitHub 저장소 이름을 `dpnzdy/ZinniaSharkNote`로 변경하여 공개 기본 주소를 `https://dpnzdy.github.io/ZinniaSharkNote/`로 정정했습니다. 정책 사본의 링크도 새 주소를 사용합니다. 형제 저장소의 정책 원문을 다시 동기화할 때에는 웹사이트 사본의 공개 URL이 이 주소와 일치하는지 확인한 뒤 빌드하세요.
 
@@ -153,7 +153,7 @@ Free 공식 주소는 https://apps.microsoft.com/detail/9NKD9SB9HXMM, Pro는 htt
 
 ## 버전 소식·개발 소식 다국어 확장 (2026-11-24)
 
-`releases.html`과 `development.html`을 6개 언어로 제공합니다. 버전 소식의 현재 Windows 앱 설명과 이전 버전 기록을 구분하고 버전·배포일·최초 공개일은 기존 확인 기록을 유지합니다. 개발 소식은 현재 Windows 수동 저장과 Android 공개 준비·검증 범위, 미디어 파일당·합계 한도를 그대로 번역합니다. 뉴스로 연결되는 기존 페이지와 푸터 링크도 선택한 언어를 유지하며 정책·개인정보·선택 자료 안내·원본 샘플의 한국어 표시는 남습니다.
+`releases.html`과 `development.html`을 6개 언어로 제공합니다. 버전 소식의 현재 Windows 앱 설명과 이전 버전 기록을 구분하고 버전·배포일·최초 공개일은 기존 확인 기록을 유지합니다. 개발 소식은 현재 Windows 수동 저장과 Android 공개 준비·검증 범위, 미디어 파일당·합계 한도를 그대로 번역합니다. 뉴스로 연결되는 기존 페이지와 푸터 링크도 선택한 언어를 유지하며 정책·개인정보·선택 자료 안내의 한국어 표시는 남습니다.
 
 현재 빌드는 루트 16개와 언어별 48개로 총 64개 HTML을 생성합니다. `python scripts/qa-news-i18n.py`는 새 뉴스 12개 페이지를 5개 화면 폭에서 확인하며 날짜·가격·저장 방식·Android 상태·미디어 한도·앵커·언어 전환·JavaScript 비활성 접근을 검사합니다. `SITE_BASE_URL`을 지정하면 공개 사이트에서 같은 검사를 실행할 수 있습니다.
 
