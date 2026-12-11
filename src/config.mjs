@@ -5,6 +5,12 @@ export const config = {
   name: 'ZinniaShark Note',
   appIcon: `assets/app-icon.webp?v=${iconRevision}`,
   favicon: `assets/favicon.png?v=${iconRevision}`,
+  appScreenshot: {
+    src: 'assets/app-editor-windows-pro-2026-12-11.png',
+    width: 1300,
+    height: 900,
+    alt: 'Windows용 ZinniaShark Note Pro 개발판에서 동영상 미리보기와 오디오 재생 버튼이 있는 문서를 연 화면',
+  },
   previousName: 'Adequora Writer',
   renameStatus: 'published',
   firstReleaseDate: '2026-11-03',

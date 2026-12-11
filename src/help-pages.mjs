@@ -1,15 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { pageIntro, icon, esc, releaseLink, storeActions } from './components.mjs';
 import { release } from './release.mjs';
+import { config } from './config.mjs';
 const firstRelease=JSON.parse(readFileSync(new URL('../content/releases/1.0.1.0.json',import.meta.url),'utf8'));
 const currentRelease=release.released?JSON.parse(readFileSync(new URL('../content/releases/'+release.version+'.json',import.meta.url),'utf8')):null;
 
 export function realScreen() {
+  const { src, width, height, alt } = config.appScreenshot;
   return `<figure class="editor-example" id="app-screen">
-    <a href="assets/app-editor-1.0.2.png?v=20261108" target="_blank" rel="noopener" aria-label="Windows 편집 화면 원본 크기로 보기">
-      <img src="assets/app-editor-1.0.2.png?v=20261108" width="1600" height="1000" alt="Windows용 ZinniaShark Note에서 글과 이미지가 담긴 공개 예제 문서를 연 화면">
+    <a href="${esc(src)}" target="_blank" rel="noopener" aria-label="Windows 편집 화면 원본 크기로 보기">
+      <img src="${esc(src)}" width="${width}" height="${height}" alt="${esc(alt)}">
     </a>
-    <figcaption>Windows 앱의 실제 편집 화면 · 선택하면 확대됩니다.</figcaption>
+    <figcaption>ZinniaShark Note Pro 개발판(Windows) · 선택하면 확대됩니다.</figcaption>
   </figure>`;
 }
 export function installSummary() {

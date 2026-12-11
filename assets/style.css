@@ -60,7 +60,7 @@ body { max-width: 1080px; margin-inline: auto; background: white; --ink: #163354
 .platform-line a, .download-intro a, .platform-news a { color: #14558e; text-decoration: underline; text-underline-offset: 3px; }
 .editor-example { min-width: 0; }
 .editor-example a { display: block; border-radius: 6px; overflow: hidden; border: 1px solid #bfcede; box-shadow: 0 10px 24px #1b4b7420; }
-.editor-example img { width: 100%; display: block; }
+.editor-example img { width: 100%; height: auto; display: block; }
 .editor-example figcaption { color: #50657b; margin-top: 10px; }
 .note-features, .sample-library, .platform-news { padding-block: 32px; }
 .note-features h2 { text-align: center; }
@@ -82,7 +82,6 @@ body { max-width: 1080px; margin-inline: auto; background: white; --ink: #163354
 @media (max-width: 800px) {
   .note-lead, .task-cards { grid-template-columns: 1fr; }
   .note-lead .hero-actions { justify-content: flex-start; }
-  .editor-example img { height: clamp(155px,45vw,300px); object-fit: cover; object-position: 45% 30%; }
   .sample-library details { padding: 14px; }
 }
 
