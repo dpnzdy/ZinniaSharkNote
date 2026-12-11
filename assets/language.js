@@ -2,7 +2,7 @@
 (() => {
   const locales = ['ko', 'en', 'de', 'es', 'fr', 'ja'];
   const names = {ko:'한국어', en:'English', de:'Deutsch', es:'Español', fr:'Français', ja:'日本語'};
-  const translatedPages = ['index', 'download', 'support', 'guide', 'installation', 'troubleshooting', 'releases', 'development'];
+  const translatedPages = ['index', 'download', 'support', 'guide', 'installation', 'troubleshooting', 'releases', 'development', 'phone-to-pc'];
   const bilingualPages = ['policies', 'app-privacy', 'android-app-privacy', 'eula', 'license', 'lifecycle', 'support-consent', 'privacy'];
   const root = new URL('../', document.currentScript.src);
   const storageKey = `zinniashark-note:${root.pathname}:language`;

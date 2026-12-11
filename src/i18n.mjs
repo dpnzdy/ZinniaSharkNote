@@ -124,8 +124,10 @@ export function localizedHtml(page, source, locale) {
   if (locale !== 'ko' && !bilingualPageIds.includes(page.id)) {
     html = html.replace(/<a\b([^>]*href="\.\.\/(?!en\/|ko\/)[^"#?]+\.html(?:[?#][^"]*)?"[^>]*)>([\s\S]*?)<\/a>/g,
       (_, attrs, label) => `<a${attrs} hreflang="ko">${label}<span class="translation-marker"> (${escape(translate('한국어 페이지', locale))})</span></a>`);
-    const notice = `<p class="container translation-notice">${escape(translate('정책·개인정보·선택 자료 안내는 한국어·영어로 제공합니다. 원본 샘플과 앱 화면은 한국어입니다.', locale))}</p>`;
-    html = html.replace('<main id="main"', `${notice}<main id="main"`);
+    if (page.id !== 'phone-to-pc') {
+      const notice = `<p class="container translation-notice">${escape(translate('정책·개인정보·선택 자료 안내는 한국어·영어로 제공합니다. 원본 샘플과 앱 화면은 한국어입니다.', locale))}</p>`;
+      html = html.replace('<main id="main"', `${notice}<main id="main"`);
+    }
   }
   html = html.replace('<main id="main" tabindex="-1">', `<main id="main" tabindex="-1">${documentLanguages(page.id,locale,true)}`);
   html = html.replace('</nav></div></header>', `</nav>${languagePicker(page.id, locale, true)}</div></header>`);

@@ -1,4 +1,5 @@
 import { androidAction, pageIntro } from './components.mjs';
+import { phoneGuideTitle } from './phone-guide.mjs';
 import { release } from './release.mjs';
 
 export const developmentPage = {
@@ -21,6 +22,7 @@ export const developmentPage = {
         <p>${release.androidDescription}</p>
         <p>첫 저장에서 파일 위치를 선택하세요. 홈의 최근 문서나 즐겨찾기에서 다시 열 수 있습니다. Markdown 파일을 새 문서로 가져오거나, 문서와 미디어를 브라우저에서 열 수 있는 HTML 한 파일로 내보낼 수 있습니다.</p>
         <p>같은 Wi-Fi에서 Android 앱의 설정으로 공유할 폴더를 선택하고 PC를 승인하세요. Windows 앱에서 폴더 열기 → 스마트폰(Wi-Fi)를 선택하면 해당 폴더의 문서를 열고 저장할 수 있습니다.</p>
+        <p><a href="phone-to-pc.html">${phoneGuideTitle} →</a></p>
         <p><a href="download.html#android">Android 설치 안내</a></p>
         <div class="edition-actions">${androidAction()}</div>
         <p><a href="android-app-privacy.html">Android 앱 개인정보처리방침</a></p>
