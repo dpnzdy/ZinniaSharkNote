@@ -34,19 +34,9 @@ with sync_playwright() as p:
                 if name == 'index' and width in [1440,390]:
                     page.screenshot(path=str(QA / f'i18n-{locale}-{width}.png'), full_page=True)
             if name == 'index':
-                page.locator('.sample-library details summary').click()
-                expected = page.locator('[data-demo-title]').inner_text()
-                page.locator('[data-demo=study]').click()
-                assert page.locator('[data-demo-title]').inner_text() != expected
-                assert page.locator('[data-demo-image]').evaluate('(i)=>i.src').startswith(BASE+'assets/')
-                if locale != 'ko': assert '테이블' not in page.locator('[data-demo-image]').get_attribute('alt')
-                page.locator('[data-demo=study]').press('ArrowLeft')
-                assert page.locator('[data-demo-title]').inner_text() == expected
-                page.locator('[data-media-tab=video]').click()
-                assert page.locator('#panel-video').is_visible()
-                assert page.locator('[data-lazy-video]').evaluate('(v)=>v.src') == BASE+'assets/sample-video.mp4'
-                page.locator('[data-media-tab=image]').click()
-                assert page.locator('#panel-video').is_hidden()
+                assert page.locator('#sample, .sample-library, .sample-actions, [data-demo], [data-media-tab]').count()==0
+                assert page.locator('#features a[href="guide.html#media"]').count()==1
+            assert page.locator('a[href="#sample"],a[href$="index.html#sample"]').count()==0
             if name == 'download':
                 comparison = page.locator('#editions')
                 for value in ['USD $15.99','500','15','30']:
@@ -213,5 +203,5 @@ with sync_playwright() as p:
     assert not errors, errors
     browser.close()
 
-(QA/('i18n-public-report.json' if BASE.startswith('https://') else 'i18n-report.json')).write_text(json.dumps({'base':BASE,'pages':reports, 'viewportWidths':[1440,1024,768,390,320], 'tests':['regional and ordered language detection','unsupported-language English fallback','manual selection and persistence','explicit URLs override saved preference','query and hash preservation','languagechange event','policy URLs unchanged','blocked localStorage','GitHub project subpath','no-JavaScript static content','Free/Pro official links and comparison in all locales','current manual saving FAQ','translated guide contents and anchors','translated install/troubleshooting links','help-page language switching with query and hash','localized FAQ search and reset','localized clipboard success/fallback','localized demo tabs and media','mobile menu and Escape'], 'errors':errors}, ensure_ascii=False, indent=2), encoding='utf-8')
+(QA/('i18n-public-report.json' if BASE.startswith('https://') else 'i18n-report.json')).write_text(json.dumps({'base':BASE,'pages':reports, 'viewportWidths':[1440,1024,768,390,320], 'tests':['regional and ordered language detection','unsupported-language English fallback','manual selection and persistence','explicit URLs override saved preference','query and hash preservation','languagechange event','policy URLs unchanged','blocked localStorage','GitHub project subpath','no-JavaScript static content','Free/Pro official links and comparison in all locales','current manual saving FAQ','translated guide contents and anchors','translated install/troubleshooting links','help-page language switching with query and hash','localized FAQ search and reset','localized clipboard success/fallback','homepage sample section removal and media guide link','mobile menu and Escape'], 'errors':errors}, ensure_ascii=False, indent=2), encoding='utf-8')
 print(f'PASS: {len(PAGES)*len(LOCALES)} locale pages, responsive layouts, guide/troubleshooting anchors, automatic/manual routing, storage failures, project subpath and static fallback.')

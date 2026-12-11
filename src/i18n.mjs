@@ -73,10 +73,7 @@ export function languageAlternates(pageId) {
 const tagPattern = /<!--[\s\S]*?-->|<(?:[^<>"']|"[^"]*"|'[^']*')+>/g;
 const runtimeKeys = ['메뉴 열기', '메뉴 닫기', '이메일 주소를 복사했습니다.',
   '주소를 선택했습니다. Ctrl+C 또는 길게 눌러 복사해주세요.', '{count}개의 질문을 찾았습니다.',
-  '전체 {count}개의 질문입니다.', '현재 표시 언어: {language}', 'CREATIVE NOTE / 01', 'STUDY NOTE / 02',
-  '생각이 머무는 순간', '한 장의 이미지에서 시작되는 나의 이야기.', '우주를 배경으로 함께 앉아 있는 두 사람',
-  '“글만으로 담기 어려운 생각도, 함께.”', '오늘 배운 작은 발견', '참고 자료와 내 설명을 같은 흐름으로.',
-  '테이블 위에서 문서를 함께 살펴보는 두 사람', '“보고 들은 것에, 나의 생각을 덧붙여요.”'];
+  '전체 {count}개의 질문입니다.', '현재 표시 언어: {language}'];
 function translateMarkup(html, locale) {
   let result = '', end = 0;
   const text = value => value.replace(/^(\s*)([\s\S]*?)(\s*)$/, (_, start, body, finish) => start + escape(translate(decode(body), locale)) + finish);
@@ -113,7 +110,7 @@ export function localizedHtml(page, source, locale) {
     .replace(/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]+"/g,
       (_, prefix) => `${prefix}${escape(canonicalUrl(page.id,locale))}"`);
   // Resolve local links for GitHub project Pages and file previews, without a domain-root /assets assumption.
-  html = html.replace(/\b(href|src|data-lazy-video)="([^"]*)"/g, (_, attr, value) => {
+  html = html.replace(/\b(href|src)="([^"]*)"/g, (_, attr, value) => {
     if (!value || /^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(value)) return `${attr}="${value}"`;
     if (locales.some(code => value.startsWith(`${code}/`))) return `${attr}="../${value}"`;
     const [file] = value.split(/[?#]/);

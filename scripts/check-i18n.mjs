@@ -46,7 +46,7 @@ for (const page of pages.filter(page => localizedPageIds.includes(page.id))) for
   if (page.id==='support') assert.ok(html.includes(`href="${release.android.storeUrl}"`), `${locale}: Google Play support link`);
   if(page.id==='download') for(const value of ['id="android"',release.android.version,release.editions.freeVersion,release.editions.proVersion,release.proPrice,String(release.editions.trialDays),String(release.editions.blockLimit),String(release.editions.mediaLimit),'id="editions"']) assert.ok(html.includes(value), `${locale}: missing edition fact ${value}`);
   const markup = html.replace(/<script[\s\S]*?<\/script>/g, '');
-  for (const [, reference] of markup.matchAll(/(?:href|src|data-lazy-video)="([^"]+)"/g)) {
+  for (const [, reference] of markup.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(?:https?:|mailto:|data:)/.test(reference)) continue;
     const [file, hash] = reference.split('#');
     const target = file ? path.resolve(path.dirname(filename), decodeURI(file.split('?')[0])) : filename;

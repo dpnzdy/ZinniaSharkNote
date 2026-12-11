@@ -1,6 +1,6 @@
 """Browser QA for the static site. Requires an existing Playwright + Edge installation."""
 from pathlib import Path
-import hashlib,json
+import json
 import subprocess
 from playwright.sync_api import sync_playwright
 
@@ -34,39 +34,17 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':1440,'height':1000})
 
     page.goto(BASE,wait_until='networkidle')
-    page.locator('.sample-library details summary').click()
-    page.get_by_role('tab',name='학습 기록').click()
-    assert page.locator('[data-demo-title]').inner_text()=='오늘 배운 작은 발견'
-    assert page.get_by_role('tabpanel',name='학습 기록').is_visible()
-    page.get_by_role('tab',name='학습 기록').press('ArrowLeft')
-    assert page.get_by_role('tab',name='아이디어 노트').get_attribute('aria-selected')=='true'
-    page.get_by_role('tab',name='오디오',exact=True).click()
-    assert page.locator('#panel-audio').is_visible()
-    assert not page.locator('#panel-image').is_visible()
-    page.locator('#panel-audio audio').evaluate('(m)=>{m.muted=true;return m.play()}')
-    page.wait_for_function('document.querySelector("#panel-audio audio").currentTime>0')
-    page.get_by_role('tab',name='비디오',exact=True).click()
-    assert page.locator('#panel-audio audio').evaluate('(m)=>m.paused')
-    video=page.locator('#panel-video video')
-    video.evaluate('(m)=>{m.muted=true;return m.play()}')
-    page.wait_for_function('document.querySelector("#panel-video video").currentTime>0')
-    page.get_by_role('tab',name='이미지',exact=True).click()
-    assert video.evaluate('(m)=>m.paused')
+    assert page.locator('#sample, .sample-library, .sample-actions, [data-demo], [data-media-tab]').count()==0
+    assert page.locator('a[href="#sample"],a[href$="index.html#sample"]').count()==0
+    page.locator('#features a[href="guide.html#media"]').click()
+    page.wait_for_url('**/guide.html#media')
+    assert page.locator('#media').is_visible()
     with page.expect_popup() as popup:
-        page.locator('.sample-actions a').first.click()
+        page.locator('.guide-sample').click()
     sample=popup.value
     sample.wait_for_load_state('load')
     assert sample.locator('h1').inner_text()=='글과 미디어 자료를 한 문서에'
     sample.close()
-    with page.expect_download() as download_info:
-        page.locator('a[download]').click()
-    download=download_info.value
-    assert download.suggested_filename.endswith('.adq')
-    saved=QA/'downloaded-sample.adq'
-    download.save_as(str(saved))
-    source=next((ROOT/'docs').glob('*.adq'))
-    assert hashlib.sha256(saved.read_bytes()).digest()==hashlib.sha256(source.read_bytes()).digest()
-    saved.unlink()
 
     page.goto(BASE+'support.html',wait_until='networkidle')
     faq_count = page.locator('.faq-item').count()
@@ -188,5 +166,5 @@ with sync_playwright() as p:
     assert not errors,errors
     browser.close()
 
-(QA/'report.json').write_text(json.dumps({'pages':reports,'tests':['document demo tabs + keyboard','media playback + pause when switching','current sample popup','ADQ download hash matches','FAQ search/reset/keyboard','clipboard email copy','mobile navigation + Escape','guide anchor and active section','Store release state + version/date + direct download navigation','policy draft/final separation','optional support consent'],'consoleErrors':errors},ensure_ascii=False,indent=2),encoding='utf-8')
-print(f'PASS: {len(names)} pages at 4 widths, media playback, samples, search, clipboard, mobile navigation, guide anchors. No browser errors.')
+(QA/'report.json').write_text(json.dumps({'pages':reports,'tests':['homepage sample section removal','media guide link','guide sample popup','FAQ search/reset/keyboard','clipboard email copy','mobile navigation + Escape','guide anchor and active section','Store release state + version/date + direct download navigation','policy draft/final separation','optional support consent'],'consoleErrors':errors},ensure_ascii=False,indent=2),encoding='utf-8')
+print(f'PASS: {len(names)} pages at 4 widths, homepage, guide sample, search, clipboard, mobile navigation, guide anchors. No browser errors.')

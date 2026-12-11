@@ -1,7 +1,6 @@
 // Localized strings are embedded at build time; all page content is already static HTML.
 const siteMessages = JSON.parse(document.querySelector('#site-messages')?.textContent || '{}');
 const siteLocale = document.documentElement.lang || 'ko';
-const siteRoot = new URL('../', document.currentScript.src);
 const ui = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), siteMessages[key] || key);
 // Optional materials: collect two explicit choices locally, then let the visitor compose mail.
 const consentSection = document.querySelector('[data-support-consent]');
@@ -68,7 +67,7 @@ if (consentSection) {
   window.addEventListener('languagechange', () => updateConsent(true));
   updateConsent(true);
 }
-// Progressive enhancement. Navigation, document links, FAQs and media also work without JS.
+// Progressive enhancement. Navigation, document links and FAQs also work without JS.
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#main-nav');
 function closeMenu(returnFocus = false) {
@@ -92,55 +91,6 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.site-header')) closeMenu();
 });
 matchMedia('(min-width: 1101px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
-
-function initTabs(selector, activate) {
-  const buttons = [...document.querySelectorAll(selector)];
-  if (!buttons.length) return;
-  function select(button, focus = false) {
-    for (const tab of buttons) {
-      const current = tab === button;
-      tab.setAttribute('aria-selected', String(current));
-      tab.tabIndex = current ? 0 : -1;
-    }
-    activate(button);
-    if (focus) button.focus();
-  }
-  buttons.forEach((button, index) => {
-    button.addEventListener('click', () => select(button));
-    button.addEventListener('keydown', e => {
-      let next;
-      if (e.key === 'ArrowRight') next = (index + 1) % buttons.length;
-      if (e.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
-      if (e.key === 'Home') next = 0;
-      if (e.key === 'End') next = buttons.length - 1;
-      if (next !== undefined) { e.preventDefault(); select(buttons[next], true); }
-    });
-  });
-}
-const demos = {
-  creative: { kicker: 'CREATIVE NOTE / 01', title: '생각이 머무는 순간', subtitle: '한 장의 이미지에서 시작되는 나의 이야기.', image: 'assets/sample-space.webp', alt: '우주를 배경으로 함께 앉아 있는 두 사람', quote: '“글만으로 담기 어려운 생각도, 함께.”' },
-  study: { kicker: 'STUDY NOTE / 02', title: '오늘 배운 작은 발견', subtitle: '참고 자료와 내 설명을 같은 흐름으로.', image: 'assets/sample-study.webp', alt: '테이블 위에서 문서를 함께 살펴보는 두 사람', quote: '“보고 들은 것에, 나의 생각을 덧붙여요.”' },
-};
-initTabs('[data-demo]', button => {
-  const demo = demos[button.dataset.demo];
-  if (!demo) return;
-  for (const key of ['kicker','title','subtitle','quote']) document.querySelector(`[data-demo-${key}]`).textContent = ui(demo[key]);
-  const image = document.querySelector('[data-demo-image]');
-  image.src = new URL(demo.image, siteRoot).href; image.alt = ui(demo.alt);
-  document.querySelector('#document-demo').setAttribute('aria-labelledby', button.id);
-});
-initTabs('[data-media-tab]', button => {
-  const selected = button.dataset.mediaTab;
-  document.querySelectorAll('.media-panel').forEach(panel => {
-    const active = panel.id === 'panel-' + selected;
-    panel.hidden = !active;
-    if (!active) panel.querySelectorAll('audio, video').forEach(media => media.pause());
-  });
-  if (selected === 'video') {
-    const video = document.querySelector('[data-lazy-video]');
-    if (video && !video.getAttribute('src')) { video.src = video.dataset.lazyVideo; video.load(); }
-  }
-});
 
 const search = document.querySelector('#faq-search');
 const questions = [...document.querySelectorAll('.faq-item')];

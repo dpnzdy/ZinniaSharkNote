@@ -17,7 +17,7 @@ for(const page of pages){
   assert.ok(html.includes(config.email),`${page.id}: configured support contact`);
   assert.equal((html.match(/aria-current="page"/g)||[]).length,['index','download','guide','support'].includes(page.id)?1:0,`${page.id}: active primary navigation`);
   if(page.policy && page.policyStatus!=='final') assert.match(html, /name="robots" content="noindex,follow"/);
-  for(const [,reference]of html.matchAll(/(?:href|src|data-lazy-video)="([^"]+)"/g)){
+  for(const [,reference]of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(/^(https?:|mailto:|data:)/.test(reference)) continue;
     const [file,hash]=reference.split('#');
     const target=file?path.resolve(root,decodeURI(file.split('?')[0])):path.join(root,page.id+'.html');
