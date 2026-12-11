@@ -50,6 +50,10 @@ with sync_playwright() as p:
                 assert android.get_attribute('target') == '_blank'
                 install_links = page.locator('.download-choices [data-store-link], .download-choices [data-play-link]')
                 assert install_links.count() == 3
+                page.set_viewport_size({'width':1440, 'height':900})
+                free = page.locator('#windows [data-edition=free]').bounding_box()
+                pro = page.locator('#windows [data-edition=pro]').bounding_box()
+                assert free and pro and abs(free['y'] - pro['y']) < 1, (locale, free, pro)
                 page.set_viewport_size({'width':390, 'height':844})
                 for button in install_links.all():
                     box = button.bounding_box()
