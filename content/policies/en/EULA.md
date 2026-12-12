@@ -2,8 +2,8 @@
 
 Product name correction (2026-11-06): ZinniaShark Note was previously named Adequora Writer. This name correction does not change existing processing practices, terms of use or support policy.
 
-Document version: 0.1 · Status: pre-release review draft
-Effective date: [To be finalized before release: YYYY-MM-DD]
+Document version: 0.1 · Status: review draft
+Effective date: [Pending document approval: YYYY-MM-DD]
 
 ## 1. Parties and scope
 
@@ -14,9 +14,9 @@ This agreement sets the license terms between the provider of ZinniaShark Note a
 - Representative: Lee Dae-sik
 - Address: 404, 1 Jinmok 2-gil, Geoje-si, Republic of Korea (Okpo-dong, Jueun Art Villa)
 - Business registration number: 690-07-03662
-- Mail-order business registration information: [To be finalized before release: check registration and disclosure information for paid sales]
+- Mail-order business registration information: [Pending document approval: check registration and disclosure information for paid sales]
 - Support contact: dpnzdy@zinniashark.com
-- Official product page: [To be finalized before release: URL]
+- Official product page: [ZinniaShark Note](index.html)
 
 Installation and purchase screens provide the agreement for advance review and saving and obtain necessary consent. Agreement to these terms does not replace separate consent required for personal information processing.
 
@@ -31,11 +31,12 @@ The software's copyright is not sold. Permission to install and use it is grante
 | Earlier free 1.0 edition | Free use of the features published for that version without a time limit |
 | Windows Free | Free editing with limits of 500 blocks and 15 media items added per document |
 | Windows Pro one-time purchase | Use of the purchased major version's Pro features without a time limit |
-| Planned Android Pro subscription | Access to the latest Pro features during a valid monthly or annual subscription |
+| Android Pro one-time purchase | Use of Pro features included in the lifetime offer on Google Play |
+| Android Pro subscription | Access to the latest Pro features during a valid monthly or annual subscription |
 
-Free may be used for personal, educational, organizational and commercial work. Windows Free and Pro are separate Microsoft Store apps. Android is preparing purchase conversion within one app. Pro purchase rights apply separately by platform; installation, restoration and device scope will be explained before formal sales.
+Free may be used for personal, educational, organizational and commercial work. Windows Free and Pro are separate Microsoft Store apps. Android uses one app, free to install from Google Play. In-app Pro purchases and restoration are available in supported regions. Pro purchase rights apply separately by platform. Check the applicable store's purchase terms for installation, restoration and device scope.
 
-Windows Pro offers a 30-day free trial and a USD $15.99 one-time purchase. Check Microsoft Store for regional prices and trial/purchase conditions. During the trial and after purchase, block/media count limits are removed while technical limits remain. Android terms are a separate development plan. See the [Distribution and License Policy](DISTRIBUTION-AND-LICENSE-POLICY.md) for detailed features and permitted use.
+Windows Pro offers a 30-day free trial and a USD $15.99 one-time purchase. Check Microsoft Store for regional prices and trial/purchase conditions. During the trial and after purchase, block/media count limits are removed while technical limits remain. Check the in-app Google Play purchase screen for Android options and prices. See the [Distribution and License Policy](DISTRIBUTION-AND-LICENSE-POLICY.md) for detailed features and permitted use.
 
 ## 3. Perpetual use and updates
 
@@ -43,7 +44,7 @@ Perpetual Pro use means no time limit for the purchased major version. It does n
 
 Updates offered during the support period for that major version are provided without additional cost. New Pro features in the next major version are not automatically included in an existing one-time purchase. Discounts and upgrade terms are undecided. End of support does not extinguish a license already acquired. See the [Support Lifecycle and Updates Policy](SUPPORT-LIFECYCLE-AND-UPDATES.md) for schedules.
 
-Basic document work takes place locally. Microsoft Store's notices govern acquiring a Windows Pro purchase/trial and its usage conditions. Android purchase integration is under development.
+Basic document work takes place locally. Microsoft Store's notices govern acquiring a Windows Pro purchase/trial and its usage conditions.
 
 ## 4. Your documents and data
 
@@ -97,8 +98,8 @@ Changes and their effective dates are announced in advance. Perpetual licenses f
 
 The law of the Republic of Korea governs, without excluding mandatory consumer protection rules applicable in other jurisdictions. First seek resolution through the support contact. If unresolved, applicable statutory dispute mediation or competent court procedures are available. This agreement does not impose an exclusive jurisdiction disadvantageous to users.
 
-## Pre-release editing notes
+## Items to review before finalizing this draft
 
 Complete the legal business information, contact details and effective date and align them with the sales channel's EULA, installation limits and refund terms. Remove this section after verifying that actual authentication fulfills the offline-use commitments in Section 3.
 
-Reference: [Article 17 of the Korean Electronic Commerce Act](https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024961473). Recheck applicable laws and actual sales methods at release.
+Reference: [Article 17 of the Korean Electronic Commerce Act](https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024961473). Recheck applicable laws and actual sales methods before finalizing this draft.

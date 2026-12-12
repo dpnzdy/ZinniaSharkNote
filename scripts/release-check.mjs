@@ -8,7 +8,7 @@ for (const [id,policy] of Object.entries(config.policies)) {
   const text=await readFile(new URL(`../content/policies/${policy.file}`,import.meta.url),'utf8');
   const html=await readFile(new URL(`../${id}.html`,import.meta.url),'utf8');
   if(policy.status==='final'){
-    if(/\[출시 전 확정|검토 초안|공개용 검토 초안/.test(text)) blockers.push(`${policy.file}: 최종본에 미확정 내용이 남아 있습니다.`);
+    if(/\[(?:출시 전 확정|문서 확정 시 기재)|검토 초안|공개용 검토 초안/.test(text)) blockers.push(`${policy.file}: 최종본에 미확정 내용이 남아 있습니다.`);
     if(!/^\d{4}-\d{2}-\d{2}$/.test(policy.effectiveDate || '')) blockers.push(`${id}: 시행일이 필요합니다.`);
     if(/policy-draft|현재 시행 중인 최종 약관이 아닙니다/.test(html)) blockers.push(`${id}: 잘못된 초안 배너가 남아 있습니다.`);
   }else if(!html.includes('policy-draft') || !html.includes('noindex,follow')) blockers.push(`${id}: 초안 배너와 noindex가 필요합니다.`);

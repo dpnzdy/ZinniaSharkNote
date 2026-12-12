@@ -2,14 +2,14 @@
 
 Product name correction (2026-11-06): ZinniaShark Note was previously named Adequora Writer. This name correction does not change existing processing practices, terms of use or support policy.
 
-Document version: 0.1 · Status: pre-release review draft
-Effective date: [To be finalized before release: YYYY-MM-DD]
+Document version: 0.1 · Status: review draft
+Effective date: [Pending document approval: YYYY-MM-DD]
 
 ## 1. Licenses and support
 
 A license is the right to run a version. Support is the scope of updates, issue investigation and inquiry handling provided. End of life (EOL) does not mean expiration of an acquired Free or Pro license. You may continue using an EOL version, but compatibility with new environments, security fixes and general technical support are not provided.
 
-This policy applies to formal releases. Scope and end dates for development, private validation and public test editions are announced separately. Development version numbers in the current repository do not establish that formal 1.0 or 2.0 releases have occurred.
+This policy applies to formal releases. Scope and end dates for development, private validation and public test editions are announced separately. See [Release news](releases.html) and the applicable store for currently distributed versions and changes.
 
 ## 2. Support by version
 
@@ -26,7 +26,7 @@ Support for the current major version continues if the next major release is del
 
 ## 3. EOL announcements and schedules
 
-For previous paid major versions, the end date, impact and recommended migration path are announced at least 6 months before EOL. The condition that 1.x support ends 6 months after the formal 2.0 release is disclosed at the public 1.0 release, and the actual end date is confirmed at 2.0 release. Already promised support is not reduced without sufficient advance notice.
+For previous paid major versions, the end date, impact and recommended migration path are announced at least 6 months before EOL. The end date for 1.x support, six months after the formal 2.0 release, is confirmed and announced when 2.0 is released. Already promised support is not reduced without sufficient advance notice.
 
 Announcements appear on the official product page and release notes and, where possible, in the app. Email is used only for recipients for whom there is a lawful basis to receive such notices.
 
@@ -36,7 +36,7 @@ Announcements appear on the official product page and release notes and, where p
 | 2.x | Undecided; unreleased | 3.0 release date undecided | 3.0 release date + 12 months |
 | 3.x and later | Entered when that version is released | Undecided | Next major release date + 12 months |
 
-Actual date announcements specify year, month and day. If calculation produces a nonexistent date, the last day of that month is used and announced. Latest announcement URL: [To be finalized before release].
+Actual date announcements specify year, month and day. If calculation produces a nonexistent date, the last day of that month is used and announced. See [Release news](releases.html) for the latest announcements.
 
 ## 4. Support scope and limits
 
@@ -45,14 +45,14 @@ General support covers installation, launch, document work, feature use, reprodu
 | Item | Operating standard |
 |---|---|
 | Channel | dpnzdy@zinniashark.com |
-| Hours and holidays | [To be finalized before release: include time zone] |
-| First response target | [To be finalized before release: achievable business-day target] |
+| Hours and holidays | [Pending document approval: include time zone] |
+| First response target | [Pending document approval: achievable business-day target] |
 | Security reports | dpnzdy@zinniashark.com; ask how to transfer sensitive attachments first |
 | Supported OS and architecture | Confirmed in each formal release's supported-environment table |
 
-The Windows development edition currently targets validation on x64 Windows 10 22H2 and Windows 11. Whether the app can run is separate from Microsoft's OS, .NET and WebView2 support. The latest formal release specifies actually supported OS releases and runtimes; exclusions are announced 6 months in advance where possible. If urgent security reasons require a shorter transition, reasons and alternatives are explained.
+See the [downloads page](download.html) for the system requirements of the current Windows and Android releases. Whether the app can run is separate from Microsoft's OS, .NET and WebView2 support. The latest formal release specifies actually supported OS releases and runtimes; exclusions are announced 6 months in advance where possible. If urgent security reasons require a shorter transition, reasons and alternatives are explained.
 
-Decryption, complete recovery of damaged files, resolution of every third-party synchronization/plugin/hardware issue and unsupported file conversions are not guaranteed. Critical issues are addressed with patches, workarounds or guidance to the latest safe version according to risk and reproduction results; no arbitrary fixed fix deadline is promised before release.
+Decryption, complete recovery of damaged files, resolution of every third-party synchronization/plugin/hardware issue and unsupported file conversions are not guaranteed. Critical issues are addressed with patches, workarounds or guidance to the latest safe version according to risk and reproduction results.
 
 Security/data-loss reports should use minimum reproduction materials instead of original documents or passwords. Support inquiry information is handled under the [Privacy Policy](PRIVACY-POLICY.md).
 
@@ -75,7 +75,7 @@ A paying customer's 2.x Pro is not automatically replaced with 3.0 Free in a way
 5. **Entitlement and migration verification:** Obtain target-version Pro rights and check opening, saving and media with document copies before switching use.
 6. **Completion check:** A path back to the previous version and original copies is explained if problems occur. Opening new-format files in older versions is not unconditionally promised.
 
-Windows provides Free and Pro as separate Store apps. Android is preparing entitlement application within one app. Official upgrade and purchase restoration processes are explained separately by platform.
+Windows provides Free and Pro as separate Store apps. Android supports Pro purchases and restoration in its single Google Play app in supported regions. Official upgrade and purchase restoration processes are explained separately by platform.
 
 ### Document and settings compatibility
 

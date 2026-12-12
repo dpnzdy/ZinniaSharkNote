@@ -20,25 +20,25 @@ Windows Free와 Pro는 별도 Microsoft Store 앱으로 설치합니다. Free는
 | 플랫폼 | 제공 방식 | Pro 구매 방식 |
 |---|---|---|
 | Windows | Free와 Pro를 별도 Microsoft Store 앱으로 설치 | 30일 무료 체험·일회성 구매 |
-| Android | Google Play 공개 준비, 하나의 앱 내 구매 전환 계획 | 일회성 구매·월 구독·연 구독 계획 |
+| Android | Google Play에서 하나의 앱을 무료로 설치 | 지원 지역에서 앱 내 일회성 구매·월간 구독·연간 구독 |
 
 Windows와 Android의 구매 권한은 플랫폼별로 취득합니다. Windows Free에서 저장한 지원 .adq 문서는 Pro에서 열 수 있습니다. Free와 Pro의 앱 설정과 구버전 자료는 각 앱에서 관리합니다.
 
-Android의 출시일·가격·체험과 구매 연동은 별도 개발 계획입니다. Windows의 현재 체험·가격을 Android에 적용하지 않습니다.
+Android는 [Google Play 설치 안내](download.html#android)에서 받을 수 있습니다. Pro의 구매·복원은 앱에서 Google Play를 통해 진행합니다. 제공 옵션과 가격은 Google Play 구매 화면에서 확인하세요.
 
 ## 3. Free와 Pro의 문서 편집
 
-Windows Free는 문서당 최상위 블록 500개와 미디어 15개까지 추가할 수 있습니다. Android 개발판에도 같은 개수 한도를 적용하며, 표·목록·인용 등 최상위 블록을 각각 하나로 세고, 미디어는 표 셀 등에 들어 있는 항목까지 셉니다.
+Windows Free는 문서당 최상위 블록 500개와 미디어 15개까지 추가할 수 있습니다. Android 무료 사용에도 같은 개수 한도를 적용하며, 표·목록·인용 등 최상위 블록을 각각 하나로 세고, 미디어는 표 셀 등에 들어 있는 항목까지 셉니다.
 
 한도를 넘긴 기존 지원 문서는 내용과 미디어를 유지한 채 열고 저장할 수 있습니다. 이미 한도를 초과한 항목 수를 늘리지 않는 편집도 할 수 있습니다. Pro는 블록과 미디어의 개수 한도를 해제합니다. 파일 용량·구조·실행 환경에 따른 기술적 제한은 Free와 Pro 모두에 적용됩니다. 두 에디션은 공통 ADQ2/논리 v3 형식을 사용합니다.
 
-현재 Windows 저장 방법은 [사용 가이드](guide.html#save), Android 개발 상태와 미디어 기술적 한도는 [Windows·Android 소식](development.html)에서 확인할 수 있습니다. Pro 체험이 끝나기 전에 문서를 .adq 파일로 저장하세요. Store의 기간제 체험 종료 후에는 Pro 실행이 제한될 수 있습니다.
+현재 Windows 저장 방법은 [사용 가이드](guide.html#save), Android 앱 기능과 미디어 기술적 한도는 [Windows·Android 소식](development.html)에서 확인할 수 있습니다. Windows Pro 체험이 끝나기 전에 문서를 .adq 파일로 저장하세요. Microsoft Store의 기간제 체험 종료 후에는 Windows Pro 실행이 제한될 수 있습니다.
 
 ## 4. 구매 권한과 업데이트
 
 일회성 구매는 구매한 주요 버전의 Pro 기능을 기간 제한 없이 사용할 수 있는 권한입니다. 업데이트나 새 주요 버전 출시 후에도 해당 기능의 사용권을 유지합니다. 향후 주요 버전에서 추가되는 신규 Pro 기능의 구매 조건은 판매 전에 안내합니다.
 
-Android 월·연 구독은 유효 기간 동안 최신 Pro 기능을 이용할 수 있도록 준비합니다. 구독이 만료되어도 별도로 일회성 구매한 주요 버전의 Pro 기능은 유지합니다.
+Android 월간·연간 구독은 유효 기간 동안 최신 Pro 기능을 이용할 수 있는 방식입니다. 구독이 만료되어도 별도로 일회성 구매한 주요 버전의 Pro 기능은 유지합니다.
 
 영구 사용권의 범위는 구매한 주요 버전의 기능입니다. 지원 기간과 운영체제 호환 범위는 [지원 수명주기 및 업데이트 정책](SUPPORT-LIFECYCLE-AND-UPDATES.md) 및 버전별 안내에서 확인합니다.
 
