@@ -133,6 +133,11 @@ export function localizedHtml(page, source, locale) {
   const messages = JSON.stringify(Object.fromEntries(runtimeKeys.map(key => [key, translate(key, locale)])))
     .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
   html = html.replace('</head>', `<script type="application/json" id="site-messages">${messages}</script></head>`);
+  if (config.umamiWebsiteId && config.publicSiteUrl) {
+    const analyticsDomain = new URL(config.publicSiteUrl).hostname;
+    const umami = `<script defer src="https://cloud.umami.is/script.js" data-website-id="${escape(config.umamiWebsiteId)}" data-domains="${escape(analyticsDomain)}"></script>`;
+    html = html.replace('</head>', `${umami}</head>`);
+  }
   if (config.cloudflareWebAnalyticsToken) {
     const beaconSettings = escape(JSON.stringify({ token: config.cloudflareWebAnalyticsToken }));
     const beacon = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${beaconSettings}"></script>`;
