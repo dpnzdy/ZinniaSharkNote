@@ -14,8 +14,7 @@ function home() {
     <section class="note-lead">
       <div class="note-copy">
         <p class="note-name"><img src="${esc(config.appIcon)}" width="34" height="34" alt="">ZinniaShark Note</p>
-        <h1>글과 자료를<br>한 문서에 담으세요.</h1>
-        <p>${release.description}</p>
+        <h1>${release.description}</h1>
         <div class="hero-actions">${storeActions()}${androidAction()}</div>
         <p class="platform-line">${release.released ? release.windowsVersions : release.status} · <a href="download.html#editions">Windows 에디션 비교 보기 →</a></p>
         <p class="platform-line">${release.systemRequirements}<br><a href="download.html#android">Android 설치 안내 →</a></p>
