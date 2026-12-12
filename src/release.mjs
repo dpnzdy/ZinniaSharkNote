@@ -28,7 +28,7 @@ export function releaseInfo(settings = config) {
   const firstDateLabel=`${firstDate.slice(0,4)}년 ${Number(firstDate.slice(5,7))}월 ${Number(firstDate.slice(8,10))}일`;
   const dateLabel = validDate ? `${date.slice(0,4)}년 ${Number(date.slice(5,7))}월 ${Number(date.slice(8,10))}일` : null;
   return {
-    description: '글•사진•소리•영상이 들어 있는 기록을 파일 하나로 저장하는 앱',
+    description: '글·사진·소리·영상이 들어 있는 기록을 파일 하나로 저장하는 앱',
     released,
     android: settings.android,
     androidRequirements: 'Android 8.0 이상',

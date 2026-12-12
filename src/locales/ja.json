@@ -512,7 +512,7 @@
   "Windows와 Android의 신규 미디어 삽입 기준입니다.": "Windows と Android で新しいメディアを挿入するときの上限です。",
   "새 미디어를 삽입할 때 문서가 참조하는 미디어 합계는 256 MiB, 예상 문서 크기는 352 MiB까지입니다. Android의 HTML 내보내기 한도는 128 MiB입니다.": "メディアを挿入するときは、文書が参照するメディアの合計は 256 MiB、文書サイズの見積もりは 352 MiB までです。Android の HTML 書き出しの上限は 128 MiB です。",
   "ZinniaShark Note는 글, 표, 사진, 오디오와 비디오를 한 파일에 담는 Windows·Android 문서 편집기입니다.": "ZinniaShark Note は、文章、表、写真、音声、動画を 1 つのファイルにまとめる Windows・Android 向けの文書エディターです。",
-  "글•사진•소리•영상이 들어 있는 기록을 파일 하나로 저장하는 앱": "文章・写真・音声・動画をまとめた記録を1つのファイルに保存するアプリ",
+  "글·사진·소리·영상이 들어 있는 기록을 파일 하나로 저장하는 앱": "文章・写真・音声・動画をまとめた記録を1つのファイルに保存するアプリ",
   "Android 설치 안내 →": "Android のインストール →",
   "Android 앱과 업데이트 소식 →": "Android アプリと更新情報 →",
   "ZinniaShark Note를 다운로드하세요. Windows Free·Pro는 Microsoft Store에서, Android 앱은 Google Play에서 설치할 수 있습니다.": "ZinniaShark Note の Windows Free・Pro は Microsoft Store、Android アプリは Google Play からインストールできます。",
