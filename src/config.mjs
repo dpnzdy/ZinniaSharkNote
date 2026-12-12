@@ -36,6 +36,7 @@ export const config = {
   releaseVersion: '1.0.2.0',
   releaseDate: '2026-11-06',
   publicSiteUrl: 'https://dpnzdy.github.io/ZinniaSharkNote/',
+  cloudflareWebAnalyticsToken: 'd8abb8fae6c04438bea6a2517cd2ad60',
   seo: {
     // Paste only the real tag's content value; blank values emit no verification tag.
     // Build-time GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION / NAVER_SITE_VERIFICATION override these.
