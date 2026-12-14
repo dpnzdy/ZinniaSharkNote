@@ -12,6 +12,7 @@ import { consentPolicies } from '../src/consent-data.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const manifest=JSON.parse(await readFile(path.join(root,'content/policies/en/review.json'),'utf8'));
 let links=0;
+let documentsChecked=0;
 for (const [id,policy] of Object.entries(config.policies)) {
   const originals=await Promise.all(['','en/'].map(prefix=>readFile(path.join(root,'content/policies',prefix,policy.file),'utf8')));
   for (const [index,source] of originals.entries()) {
@@ -30,6 +31,7 @@ for (const [id,policy] of Object.entries(config.policies)) {
 assert.equal(consentPolicies.android.version,'1.2');
 assert.equal(consentPolicies.windows.version,'1.0');
 for (const page of pages.filter(p=>bilingualPageIds.includes(p.id))) for (const locale of pageLocales(page.id)) {
+  documentsChecked++;
   const file=path.join(root,locale,`${page.id}.html`), html=await readFile(file,'utf8');
   assert.equal(html,localizedHtml(page,shell(page,page.render(locale)),locale),`${locale}/${page.id}: stale build`);
   assert.ok(html.includes(`<html lang="${locale}">`));
@@ -56,4 +58,4 @@ for (const page of pages.filter(p=>bilingualPageIds.includes(p.id))) for (const 
     links++;
   }
 }
-console.log(`PASS: 16 bilingual documents, ${links} links/assets, full translation structure, reviewed source pairs, versions, draft status and SEO.`);
+console.log(`PASS: ${documentsChecked} bilingual documents, ${links} links/assets, full translation structure, reviewed source pairs, versions, draft status and SEO.`);

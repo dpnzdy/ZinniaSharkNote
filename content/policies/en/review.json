@@ -18,5 +18,9 @@
   "lifecycle": {
     "ko": "ea9255c646328cbccfda657202f287f165616cbecaac4f0e4160ee5626a9318e",
     "en": "91cec7e9aef33726e352ee21e2f43eca4c88c50954fbfa3eefb04a0750f24131"
+  },
+  "viewer-windows-privacy": {
+    "ko": "33b6bcf59a21684c890d23ccaef3c149ccba9316bf91cbebca8dd66cb7ef33d2",
+    "en": "edd9ab9601a5f670a85fceb6e10f3dd3acbf140c9cc101c51962b789aba219e9"
   }
 }

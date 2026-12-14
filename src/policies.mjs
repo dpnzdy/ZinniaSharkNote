@@ -7,6 +7,7 @@ import { release } from './release.mjs';
 const documents = [
   ['app-privacy','Windows 앱 개인정보처리방침','APP-PRIVACY-1.0.md','Windows 로컬 문서·작업 데이터, 지원 문의와 Zoho 메일의 처리 내용을 설명합니다.'],
   ['android-app-privacy','Android 앱 개인정보처리방침','APP-PRIVACY-ANDROID-1.0.md','Android 문서·미디어, Google Play Pro 구매 및 지원 문의의 처리 내용을 설명합니다.'],
+  ['viewer-windows-privacy','Windows 뷰어 개인정보처리방침','VIEWER-WINDOWS-PRIVACY-1.0.md','Windows용 ZinniaShark Note Viewer의 로컬 문서, 읽기 기록, Store 업데이트와 지원 문의의 처리 내용을 설명합니다.'],
   ['eula','소프트웨어 이용약관','EULA.md','무료 사용권, 이용자 문서의 권리와 이용 조건을 설명합니다.'],
   ['license','배포 및 라이선스 정책','DISTRIBUTION-AND-LICENSE-POLICY.md','Windows·Android 앱의 배포 방식, Pro 구매와 기존 문서 보존 원칙을 안내합니다.'],
   ['lifecycle','지원 수명주기 및 업데이트 정책','SUPPORT-LIFECYCLE-AND-UPDATES.md','지원 기간, 업데이트, 지원 종료와 주요 버전 업그레이드 절차를 설명합니다.'],
