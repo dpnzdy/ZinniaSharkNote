@@ -46,7 +46,7 @@ The app uses the clipboard when you choose copy, cut or paste. It processes shar
 
 ### 2.2 Camera and microphone permissions
 
-The app requests camera permission when you choose to take a photo or record a short video in the app. It requests microphone permission when you choose to include sound. Captures are processed as document assets that you confirm and insert. They are not automatically sent to developer servers.
+The app requests camera permission when you choose to take a photo or record a short video in the app. It requests microphone permission when you start an audio recording or choose to include sound in a video. Captures are processed as document assets that you confirm and insert. They are not automatically sent to developer servers.
 
 You can continue ordinary document editing if you deny permission. You can record silent video without microphone permission. You can change or revoke permissions in Android settings. This may limit the corresponding feature.
 
